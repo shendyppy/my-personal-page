@@ -190,3 +190,9 @@ a solo practice project, is removed too, like the other small builds that are no
   about 300 CSS px of image, not the 128 its `sizes` asked for. It now asks for 320 px (the 640w file on 2x screens)
   and opens full size in the same dialog as the case-study screens. The dialog sizes its image from the image's
   ratio (a fit-content dialog cannot size an image held to `max-width: 100%`).
+- Brand buttons and music (Shenks, closing round): LinkedIn and GitHub buttons wear their brand colours (`--linkedin`,
+  `--github`; GitHub's rim is grey so the black face keeps its depth), and every press button shows the pointer.
+  Shenks asked for Ragnarok's Payon theme as background music; it is Gravity's, so instead a small rose button
+  bottom left plays an original D minor pentatonic town loop through Web Audio (no file, nothing licensed), off until
+  pressed, paused while the tab is hidden, kept across pages. While it plays, the red button blips on press and
+  dings when the run is done (`lib/sound.ts`); nothing else makes a sound. The hero email button is white.

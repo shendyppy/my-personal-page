@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 import { TooltipEscape } from "@/components/atoms/TooltipEscape";
 import { BackToTop } from "@/components/organisms/BackToTop";
+import { MusicToggle } from "@/components/organisms/MusicToggle";
 import { SiteFooter } from "@/components/organisms/SiteFooter";
 import { SiteHeader } from "@/components/organisms/SiteHeader";
 import { RouteGear } from "@/components/organisms/spec-machine/RouteGear";
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <SiteFooter />
         <BackToTop />
+        <MusicToggle />
         <RouteGear />
         <Analytics />
       </body>

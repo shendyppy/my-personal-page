@@ -250,6 +250,8 @@ body {
 .press[data-tone="rose"] { --c: var(--rose); }
 .press[data-tone="sun"] { --c: var(--sun); --on: var(--ink); }
 .press[data-tone="linkedin"] { --c: var(--linkedin); }
+/* White face, ink icon, a soft grey rim (the email button). */
+.press[data-tone="white"] { --c: var(--surface); --on: var(--ink); --rim: color-mix(in oklab, var(--ink) 30%, var(--surface)); }
 /* Black on black has no depth: GitHub's rim is a mid grey instead. */
 .press[data-tone="github"] { --c: var(--github); --rim: color-mix(in oklab, var(--github) 55%, var(--paper)); }
 .press-face {
@@ -275,7 +277,8 @@ body {
 }
 .press:active .press-face,
 .press[aria-current] .press-face,
-.press[aria-expanded="true"] .press-face {
+.press[aria-expanded="true"] .press-face,
+.press[aria-pressed="true"] .press-face {
   transform: translateY(0);
   transition-duration: 70ms;
 }
@@ -299,6 +302,26 @@ body {
 }
 html:has(.zoom[open]) {
   overflow: hidden;
+}
+
+/* The music button (MusicToggle) waits bottom left, opposite back-to-top, its tooltip rising above it; it stays
+   pressed while the music plays. */
+.bgm {
+  position: fixed;
+  z-index: 40;
+  left: 1.25rem;
+  bottom: 1.5rem;
+}
+@media (width >= 40rem) {
+  .bgm {
+    left: 2rem;
+    bottom: 2rem;
+  }
+}
+.bgm .tip {
+  top: auto;
+  bottom: calc(100% + 0.5rem);
+  transform-origin: bottom left;
 }
 
 /* Back to top: pops in on a spring once the first screen is passed, shrinks away fast, and a soft ring keeps

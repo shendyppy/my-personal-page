@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { sideSeam, slabOf, translateAlong, type SolidPaths } from "@/lib/iso/iso-kit";
+import { CUES, cue } from "@/lib/sound";
 
 import { Callout } from "./Callout";
 import { BUTTON_AT, type PartKey } from "./parts";
@@ -148,6 +149,7 @@ export function SpecMachineLive({ summary, children }: { summary: string; childr
         if (runAt >= TIMES[0].spawn && runAt < LAST_ARRIVAL) ribs = (ribs + SPEED * dt) % RIB_GAP;
         if (runAt >= END) {
           runAt = null;
+          cue(CUES.done);
           announce(`Done: ${summary}`);
         }
       }
@@ -165,6 +167,7 @@ export function SpecMachineLive({ summary, children }: { summary: string; childr
     };
 
     start.current = () => {
+      cue(CUES.press);
       if (still.matches) {
         announce(`Done: ${summary}`);
         return;

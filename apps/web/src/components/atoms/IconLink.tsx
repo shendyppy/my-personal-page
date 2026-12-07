@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
-export type Tone = "tomato" | "violet" | "teal" | "rose" | "sun" | "linkedin" | "github";
+export type Tone = "tomato" | "violet" | "teal" | "rose" | "sun" | "linkedin" | "github" | "white";
 
 type IconLinkProps = Omit<React.ComponentProps<"a">, "children"> & {
   /** The accessible name; the tooltip shows the same words. */
