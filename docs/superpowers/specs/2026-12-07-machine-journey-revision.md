@@ -186,3 +186,7 @@ a solo practice project, is removed too, like the other small builds that are no
   sticks beside the steps, and a new section tells the Speq story (the docs hub, CLI and AI skills built with the
   engineers; no repository or ticket names). Case-study screens open full size in a native dialog (Esc, close button
   or backdrop; focus returns), and the About polaroid pops out straight on hover.
+- The About polaroid was soft: it crops a 1600×1061 landscape photo to 4:5 and grows 125 % on hover, so it needs
+  about 300 CSS px of image, not the 128 its `sizes` asked for. It now asks for 320 px (the 640w file on 2x screens)
+  and opens full size in the same dialog as the case-study screens. The dialog sizes its image from the image's
+  ratio (a fit-content dialog cannot size an image held to `max-width: 100%`).

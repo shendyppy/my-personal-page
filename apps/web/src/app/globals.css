@@ -13,6 +13,9 @@
   --violet: #5b4bc4;
   --teal: #1f7a68;
   --rose: #b0336a;
+  /* Brand colours, only for the LinkedIn and GitHub buttons. */
+  --linkedin: #0a66c2;
+  --github: #181717;
   --cream: color-mix(in oklab, var(--sun) 22%, var(--paper));
   /* The alternating band (Selected work, footer): a calm lavender mist, clearly off white. */
   --band: color-mix(in oklab, var(--violet) 8%, var(--paper));
@@ -239,12 +242,16 @@ body {
   position: relative;
   flex-shrink: 0;
   border-radius: 9999px;
-  background: color-mix(in oklab, var(--c) 50%, var(--ink));
+  background: var(--rim, color-mix(in oklab, var(--c) 50%, var(--ink)));
+  cursor: pointer;
 }
 .press[data-tone="violet"] { --c: var(--violet); }
 .press[data-tone="teal"] { --c: var(--teal); }
 .press[data-tone="rose"] { --c: var(--rose); }
 .press[data-tone="sun"] { --c: var(--sun); --on: var(--ink); }
+.press[data-tone="linkedin"] { --c: var(--linkedin); }
+/* Black on black has no depth: GitHub's rim is a mid grey instead. */
+.press[data-tone="github"] { --c: var(--github); --rim: color-mix(in oklab, var(--github) 55%, var(--paper)); }
 .press-face {
   position: absolute;
   inset: 0;

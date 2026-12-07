@@ -1,7 +1,10 @@
 import Image from "next/image";
 
 import { Globe } from "@/components/organisms/Globe";
+import { ShotZoom } from "@/components/organisms/ShotZoom";
 import { OFF_THE_CLOCK } from "@/content/site";
+
+const PHOTO = { src: "/assets/Shendy.webp", alt: "Shendy smiling on a rocky coast, giving a peace sign", width: 1600, height: 1061 };
 
 /**
  * Short and human, and one screen tall from `lg` (measured at 1440×900 and 1366×768). The polaroid is pinned to the
@@ -14,15 +17,10 @@ export const About = () => (
       <div>
         <header className="mb-8 flow-root lg:flex lg:items-center">
           <figure className="relative z-10 float-right mt-1 ml-4 w-28 shrink-0 rotate-6 transition-[rotate,scale,box-shadow] duration-500 ease-[var(--ease-spring)] hover:rotate-0 hover:scale-125 hover:shadow-[0_28px_60px_-24px_var(--ink)] lg:order-last lg:float-none lg:mt-0 lg:-ml-6 rounded-2xl bg-surface p-1.5 shadow-[0_18px_40px_-20px_var(--ink)] sm:w-32">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
-              <Image
-                src="/assets/Shendy.webp"
-                alt="Shendy smiling on a rocky coast, giving a peace sign"
-                fill
-                sizes="128px"
-                className="object-cover object-[42%_70%]"
-              />
-            </div>
+            <ShotZoom shot={PHOTO} className="relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-xl">
+              {/* Cropped from a landscape photo and grown on hover: ~300 CSS px wide is what it really needs. */}
+              <Image src={PHOTO.src} alt={PHOTO.alt} fill sizes="320px" className="object-cover object-[42%_70%]" />
+            </ShotZoom>
             <figcaption className="px-0.5 pt-1.5 text-xs leading-snug">
               <span className="block font-semibold">Shendy Putra Perdana Yohansah</span>
               <span className="text-muted-foreground">Jakarta, Indonesia</span>
