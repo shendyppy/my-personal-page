@@ -26,10 +26,11 @@ const LOOP = 32 * EIGHTH;
 export const MusicToggle = () => {
   const [on, setOn] = useState(false);
   const timer = useRef(0);
+  const audio = useRef<ReturnType<typeof startAudio>>(null);
 
   useEffect(() => {
     if (!on) return;
-    const { ctx, out } = startAudio();
+    const { ctx, out } = audio.current!;
     const loop = (start: number) => {
       playNotes(ctx, out, LEAD, "triangle", start, EIGHTH);
       playNotes(ctx, out, BASS, "sine", start, EIGHTH);
@@ -47,7 +48,10 @@ export const MusicToggle = () => {
 
   const label = on ? "Stop the music" : "Play some music";
   return (
-    <button type="button" onClick={() => setOn(!on)} aria-label={label} aria-pressed={on} data-tone="rose" className="press bgm tip-host size-10 [--icon:1.1rem]">
+    <button type="button" onClick={() => {
+        if (!on) audio.current = startAudio();
+        setOn(!on);
+      }} aria-label={label} aria-pressed={on} data-tone="rose" className="press bgm tip-host size-10 [--icon:1.1rem]">
       <span className="press-face">{on ? <VolumeX aria-hidden /> : <Music aria-hidden />}</span>
       <span aria-hidden className="tip" data-align="start">
         {label}
