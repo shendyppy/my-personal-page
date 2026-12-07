@@ -36,7 +36,7 @@ export const ShotZoom = ({ shot, children, className }: { shot: Shot; children?:
         ref={dialog}
         aria-label={shot.alt}
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-        className="zoom m-auto max-h-[94svh] max-w-[min(94vw,90rem)] overflow-visible rounded-2xl bg-surface p-2"
+        className="zoom m-auto max-h-[94svh] max-w-[94vw] overflow-visible rounded-2xl bg-surface p-2"
       >
         {/* Positioned by its wrapper: the unlayered `.press` sets its own position. */}
         <span className="absolute -top-3 -right-2 z-10 sm:-top-4 sm:-right-4">
@@ -46,14 +46,15 @@ export const ShotZoom = ({ shot, children, className }: { shot: Shot; children?:
             </span>
           </button>
         </span>
-        {/* An explicit width: a fit-content dialog cannot size an image held to max-width: 100%. */}
+        {/* An explicit width (a fit-content dialog cannot size an image held to max-width: 100%), never past the
+            screen, the screen's height or the file's own width. */}
         <Image
           src={shot.src}
           alt=""
           width={shot.width}
           height={shot.height}
           sizes="90vw"
-          style={{ width: `min(90vw, calc(84svh * ${shot.width / shot.height}))` }}
+          style={{ width: `min(90vw, ${shot.width}px, calc(84svh * ${shot.width / shot.height}))` }}
           className="h-auto max-w-none rounded-xl"
         />
         <p className="px-1 pt-2 text-sm text-muted-foreground">{shot.alt}</p>
