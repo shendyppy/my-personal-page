@@ -25,7 +25,7 @@ Every commit in this repo follows **Conventional Commits** with scoped prefixes.
 | `fix`      | Bug fix, broken layout, runtime error, wrong data                 |
 | `refactor` | Code restructure with no behavior change                          |
 | `style`    | Visual/CSS-only changes — colors, spacing, animations, fonts      |
-| `chore`    | Tooling, config, deps, CI, seed data, scripts                     |
+| `chore`    | Tooling, config, deps, CI, scripts                     |
 | `docs`     | README, AGENTS.md, comments, JSDocs                               |
 | `perf`     | Performance improvement (lazy load, code split, image optimize)   |
 | `test`     | Adding or updating tests                                          |
@@ -36,35 +36,35 @@ Scope narrows _where_ the change lives. Use the **most specific** scope that sti
 
 | Scope          | Covers                                                     |
 | -------------- | ---------------------------------------------------------- |
-| `hero`         | Hero section, HeroSceneIsland, HeroBodyIsland              |
-| `skills`       | Skills section, SkillCanvas, SkillCard, SkillInfo           |
-| `projects`     | Projects section, ProjectTile, project detail pages         |
-| `about`        | About section, BioCard, ProfilePhoto, etc.                  |
-| `experience`   | Experience section, ExperienceCard                          |
-| `nav`          | Navigation, theme toggle, scroll behavior                   |
-| `3d`           | Three.js / R3F / Spline / GLTF model changes               |
-| `ui`           | Shared UI primitives (shadcn, Button, Card, etc.)           |
-| `css`          | globals.css, theme tokens, keyframes                        |
-| `db`           | Prisma schema, migrations, seed                             |
-| `api`          | API route handlers                                          |
+| `hero`         | Hero section                                               |
+| `projects`     | Selected work, ProjectCard, case-study pages                |
+| `about`        | About section                                              |
+| `experience`   | Experience section                                         |
+| `toolbox`      | Toolbox section                                            |
+| `breakdown`    | The Breakdown toy (`organisms/Breakdown`)                   |
+| `nav`          | SiteHeader, SiteFooter, navigation links                    |
+| `ui`           | Shared atoms and molecules (ButtonLink, KindTag, etc.)      |
+| `css`          | globals.css, palette tokens, keyframes                      |
+| `content`      | Typed data in `src/content/` and the CV PDF                 |
 | `types`        | TypeScript type definitions                                 |
 | `deps`         | package.json, lock file, dependency updates                 |
 | `config`       | next.config, tsconfig, ESLint, Tailwind config              |
-| `skills`       | .claude/skills/ agent skill files                           |
+| `agent-skills` | .claude/skills/ agent skill files                           |
 
-When a change spans multiple areas, use the **primary** scope. If truly cross-cutting, omit the scope: `feat: add dark mode support`.
+When a change spans multiple areas, use the **primary** scope. If truly cross-cutting, omit the scope: `feat: add reduced-motion support`.
 
 ## Examples
 
 ```
-feat(hero): add mobile nudge card for wider-screen experience
-fix(skills): resolve canvas not shrinking on viewport resize
-style(css): add icon-float keyframe and dismiss animation
-refactor(skills): remove ForceCanvasResize in favor of CSS fix
-chore(deps): update @react-three/fiber to 9.3.1
+feat(hero): add the waving emoji and squiggle underline
+fix(projects): correct screenshot dimensions on the case-study banner
+style(css): add tile-pop keyframe and reduced-motion override
+refactor(breakdown): move the step list into content
+chore(deps): bump lucide-react
+chore(content): sync experience dates with the latest CV
 docs(agents): add commit-messages skill
-perf(hero): lazy-load Spline scene behind sm breakpoint
-test(projects): add Playwright smoke test for project tiles
+perf(projects): serve screenshots as WebP
+test(content): check screenshot width and height
 ```
 
 ## Multi-file commits
@@ -74,6 +74,6 @@ When a single logical change spans 2–4 files (common in this repo), **one comm
 ## Don'ts
 
 - Don't use `WIP`, `misc`, `update`, or `changes` as subjects.
-- Don't commit generated files (`generated/prisma/`) — they're in `.gitignore`.
+- Don't commit generated files (`.next/`, build output) — they're in `.gitignore`.
 - Don't combine unrelated changes in one commit — split them.
 - Don't write essay-length bodies. If a commit needs a paragraph of explanation, the change may be too big — consider splitting.

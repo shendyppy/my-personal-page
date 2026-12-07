@@ -1,150 +1,80 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, Space_Grotesk, Space_Mono } from "next/font/google";
+import { Archivo, Bricolage_Grotesque, Press_Start_2P } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
-import { ClickBubbles } from "@/components/effects/ClickBubbles";
-import { TopProgressBar } from "@/components/effects/TopProgressBar";
-import { EXTERNAL_LINKS, SITE_CONFIG } from "@/constants/config";
+import { TooltipEscape } from "@/components/atoms/TooltipEscape";
+import { BackToTop } from "@/components/organisms/BackToTop";
+import { MusicToggle } from "@/components/organisms/MusicToggle";
+import { SiteFooter } from "@/components/organisms/SiteFooter";
+import { SiteHeader } from "@/components/organisms/SiteHeader";
+import { RouteGear } from "@/components/organisms/spec-machine/RouteGear";
+import { SITE_CONFIG } from "@/constants/config";
+import { LINKS } from "@/content/site";
 import "./globals.css";
 
-// Editorial type system for the revamp:
-// Syne — display headlines, Space Grotesk — body, Space Mono — terminal/labels.
-const fontDisplay = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
+// Bricolage Grotesque for headlines, Archivo for body text, Press Start 2P for the header wordmark only.
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], display: "swap" });
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], display: "swap" });
+const pixel = Press_Start_2P({ variable: "--font-press-start", weight: "400", subsets: ["latin"], display: "swap" });
 
-const fontBody = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-const fontMono = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const title = `${SITE_CONFIG.author} | Software Engineer`;
-const description =
-  "A scroll-driven deep dive through my work, career and toolbox — software engineer shipping products end-to-end, from database schema to the last pixel.";
+const title = `${SITE_CONFIG.author} | Product Analyst`;
+const { description } = SITE_CONFIG;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
-  title: {
-    default: title,
-    template: `%s | ${SITE_CONFIG.author}`,
-  },
+  title: { default: title, template: `%s | ${SITE_CONFIG.author}` },
   description,
-  applicationName: SITE_CONFIG.title,
-  authors: [{ name: SITE_CONFIG.author, url: EXTERNAL_LINKS.linkedin }],
+  authors: [{ name: SITE_CONFIG.author, url: LINKS.linkedin }],
   creator: SITE_CONFIG.author,
   keywords: [
     "Shendy Putra Perdana Yohansah",
-    "Shendy Yohansah",
-    "Software Engineer",
-    "Front-End Developer",
-    "Full Stack Developer",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Three.js",
-    "Portfolio",
+    "Product Analyst",
+    "Frontend Engineer",
+    "Full Stack Engineer",
+    "HR Tech",
+    "FinTech",
+    "PRD",
+    "Spec-driven development",
     "Indonesia",
   ],
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: SITE_CONFIG.locale,
-    url: SITE_CONFIG.url,
-    siteName: SITE_CONFIG.title,
-    title,
-    description,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    creator: "@shendyppy",
-    images: ["/opengraph-image"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  icons: {
-    icon: "/favicon.ico",
-  },
+  openGraph: { type: "website", locale: SITE_CONFIG.locale, url: SITE_CONFIG.url, siteName: SITE_CONFIG.author, title, description },
+  twitter: { card: "summary_large_image", title, description, creator: "@shendyppy" },
+  robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#0a0a0b",
-  width: "device-width",
-  initialScale: 1,
-};
+export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: SITE_CONFIG.author,
-  alternateName: "Shenks",
   url: SITE_CONFIG.url,
   image: `${SITE_CONFIG.url}${SITE_CONFIG.profileImage}`,
-  jobTitle: "Software Engineer",
+  jobTitle: "Product Analyst",
   description,
-  email: `mailto:${EXTERNAL_LINKS.email}`,
-  sameAs: [
-    EXTERNAL_LINKS.github,
-    EXTERNAL_LINKS.linkedin,
-    EXTERNAL_LINKS.instagram,
-    EXTERNAL_LINKS.twitter,
-  ],
-  knowsAbout: [
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Three.js",
-    "Node.js",
-    "PostgreSQL",
-    "Prisma",
-  ],
+  email: `mailto:${LINKS.email}`,
+  sameAs: [LINKS.github, LINKS.linkedin, LINKS.instagram],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable} font-body antialiased`}
-      >
+    <html lang="en">
+      <body className={`${archivo.variable} ${bricolage.variable} ${pixel.variable} font-sans antialiased`}>
         <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-accent-foreground focus:rounded-md"
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-foreground focus:px-4 focus:py-2 focus:text-surface"
         >
-          Skip to main content
+          Skip to content
         </a>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
-        <TopProgressBar />
-        <ClickBubbles />
-        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <TooltipEscape />
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+        <BackToTop />
+        <MusicToggle />
+        <RouteGear />
         <Analytics />
       </body>
     </html>
