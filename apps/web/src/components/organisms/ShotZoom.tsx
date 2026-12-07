@@ -9,8 +9,9 @@ import type { Shot } from "@/content/projects";
 /**
  * A case-study screen that opens full size in a native modal dialog (focus moves in and comes back, Esc closes it).
  * The close button or a click on the dimmed backdrop closes it too. The large image loads only when opened.
+ * `children` replaces the default thumbnail as the trigger (the About polaroid), styled by `className`.
  */
-export const ShotZoom = ({ shot }: { shot: Shot }) => {
+export const ShotZoom = ({ shot, children, className }: { shot: Shot; children?: React.ReactNode; className?: string }) => {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
@@ -18,16 +19,18 @@ export const ShotZoom = ({ shot }: { shot: Shot }) => {
         type="button"
         onClick={() => dialog.current?.showModal()}
         aria-label={`Enlarge: ${shot.alt}`}
-        className="group block w-full cursor-zoom-in overflow-hidden rounded-xl"
+        className={className ?? "group block w-full cursor-zoom-in overflow-hidden rounded-xl"}
       >
-        <Image
-          src={shot.src}
-          alt={shot.alt}
-          width={shot.width}
-          height={shot.height}
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="max-h-[32rem] w-full bg-background object-contain transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-        />
+        {children ?? (
+          <Image
+            src={shot.src}
+            alt={shot.alt}
+            width={shot.width}
+            height={shot.height}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="max-h-[32rem] w-full bg-background object-contain transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+          />
+        )}
       </button>
       <dialog
         ref={dialog}
@@ -43,7 +46,16 @@ export const ShotZoom = ({ shot }: { shot: Shot }) => {
             </span>
           </button>
         </span>
-        <Image src={shot.src} alt="" width={shot.width} height={shot.height} sizes="94vw" className="max-h-[calc(94svh-1rem)] w-auto rounded-xl object-contain" />
+        {/* An explicit width: a fit-content dialog cannot size an image held to max-width: 100%. */}
+        <Image
+          src={shot.src}
+          alt=""
+          width={shot.width}
+          height={shot.height}
+          sizes="90vw"
+          style={{ width: `min(90vw, calc(84svh * ${shot.width / shot.height}))` }}
+          className="h-auto max-w-none rounded-xl"
+        />
         <p className="px-1 pt-2 text-sm text-muted-foreground">{shot.alt}</p>
       </dialog>
     </>
