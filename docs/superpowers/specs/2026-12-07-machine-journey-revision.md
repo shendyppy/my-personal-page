@@ -196,3 +196,4 @@ a solo practice project, is removed too, like the other small builds that are no
   bottom left plays an original D minor pentatonic town loop through Web Audio (no file, nothing licensed), off until
   pressed, paused while the tab is hidden, kept across pages. While it plays, the red button blips on press and
   dings when the run is done (`lib/sound.ts`); nothing else makes a sound. The hero email button is white.
+- Large screens: the zoom dialog had a 90rem cap while its image did not, so at 2560 px the photo spilled out of the frame. The dialog now only caps at 94vw and the image at the screen, the screen's height and the file's own width (no upscaling past the source). Checked every screen at 2560 and 1920.
