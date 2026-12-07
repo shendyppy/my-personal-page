@@ -1,12 +1,17 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+
 import { SITE_CONFIG } from "@/constants/config";
 
-export const runtime = "edge";
-export const alt = `${SITE_CONFIG.author} — Software Engineer`;
+export const alt = `${SITE_CONFIG.author} | Product Analyst`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+// Satori renders inline styles only, so the palette is repeated here as literals (globals.css :root). The mark is the
+// generated icon.svg (npm run icons), so the card carries the same machine as the header and the tab.
+export default async function OpenGraphImage() {
+  const mark = await readFile(join(process.cwd(), "src/app/icon.svg"), "base64");
   return new ImageResponse(
     (
       <div
@@ -17,83 +22,23 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background:
-            "linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%)",
-          color: "#ffffff",
-          fontFamily: "system-ui, sans-serif",
+          background: "#ffffff",
+          color: "#22203a",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "16px",
-            fontSize: "28px",
-            color: "#a5b4fc",
-            marginBottom: "16px",
-            letterSpacing: "0.1em",
-            textTransform: "uppercase",
-          }}
-        >
-          <div
-            style={{
-              width: "12px",
-              height: "12px",
-              borderRadius: "50%",
-              background: "linear-gradient(90deg, #6366f1, #f472b6)",
-            }}
-          />
-          shendyppy.vercel.app
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- Satori draws plain img only */}
+          <img src={`data:image/svg+xml;base64,${mark}`} width={96} height={96} alt="" />
+          <div style={{ fontSize: 30, color: "#b23a26" }}>Product Analyst, frontend-focused full stack engineer</div>
         </div>
-
-        <div
-          style={{
-            fontSize: "96px",
-            fontWeight: 800,
-            lineHeight: 1.05,
-            letterSpacing: "-0.03em",
-            background:
-              "linear-gradient(90deg, #818cf8 0%, #c084fc 50%, #f472b6 100%)",
-            backgroundClip: "text",
-            color: "transparent",
-            marginBottom: "24px",
-          }}
-        >
-          {SITE_CONFIG.author}
+        <div style={{ fontSize: 64, fontWeight: 800, lineHeight: 1.08, marginTop: 28, maxWidth: 980 }}>
+          I turn fuzzy requests into specs engineers can ship, and I still build the frontend.
         </div>
-
-        <div
-          style={{
-            fontSize: "44px",
-            color: "#e2e8f0",
-            fontWeight: 500,
-            marginBottom: "40px",
-          }}
-        >
-          Software Engineer · Front-End · Full-Stack
-        </div>
-
-        <div
-          style={{
-            fontSize: "28px",
-            color: "#94a3b8",
-            display: "flex",
-            gap: "32px",
-            alignItems: "center",
-          }}
-        >
-          <span>React</span>
-          <span style={{ color: "#475569" }}>·</span>
-          <span>Next.js</span>
-          <span style={{ color: "#475569" }}>·</span>
-          <span>TypeScript</span>
-          <span style={{ color: "#475569" }}>·</span>
-          <span>Three.js</span>
-          <span style={{ color: "#475569" }}>·</span>
-          <span>Prisma</span>
+        <div style={{ display: "flex", marginTop: 40, fontSize: 30, color: "#5e5873" }}>
+          {SITE_CONFIG.author}, HR Tech and FinTech, Jakarta
         </div>
       </div>
     ),
-    size
+    size,
   );
 }

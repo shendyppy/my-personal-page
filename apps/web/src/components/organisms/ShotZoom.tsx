@@ -1,0 +1,51 @@
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
+import { X } from "lucide-react";
+
+import type { Shot } from "@/content/projects";
+
+/**
+ * A case-study screen that opens full size in a native modal dialog (focus moves in and comes back, Esc closes it).
+ * The close button or a click on the dimmed backdrop closes it too. The large image loads only when opened.
+ */
+export const ShotZoom = ({ shot }: { shot: Shot }) => {
+  const dialog = useRef<HTMLDialogElement>(null);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => dialog.current?.showModal()}
+        aria-label={`Enlarge: ${shot.alt}`}
+        className="group block w-full cursor-zoom-in overflow-hidden rounded-xl"
+      >
+        <Image
+          src={shot.src}
+          alt={shot.alt}
+          width={shot.width}
+          height={shot.height}
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="max-h-[32rem] w-full bg-background object-contain transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+        />
+      </button>
+      <dialog
+        ref={dialog}
+        aria-label={shot.alt}
+        onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+        className="zoom m-auto max-h-[94svh] max-w-[min(94vw,90rem)] overflow-visible rounded-2xl bg-surface p-2"
+      >
+        {/* Positioned by its wrapper: the unlayered `.press` sets its own position. */}
+        <span className="absolute -top-3 -right-2 z-10 sm:-top-4 sm:-right-4">
+          <button type="button" onClick={() => dialog.current?.close()} aria-label="Close" data-tone="sun" className="press grid size-11">
+            <span className="press-face">
+              <X aria-hidden />
+            </span>
+          </button>
+        </span>
+        <Image src={shot.src} alt="" width={shot.width} height={shot.height} sizes="94vw" className="max-h-[calc(94svh-1rem)] w-auto rounded-xl object-contain" />
+        <p className="px-1 pt-2 text-sm text-muted-foreground">{shot.alt}</p>
+      </dialog>
+    </>
+  );
+};

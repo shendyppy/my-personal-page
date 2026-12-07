@@ -1,32 +1,19 @@
 "use client";
 
 import { useEffect } from "react";
-import { Button } from "@/components/ui/button";
 
-export default function Error({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.error(error);
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4">
-      <h2 className="text-2xl font-bold text-foreground">Something went wrong!</h2>
-      <p className="text-muted-foreground text-center max-w-md">
-        Don&apos;t worry, it&apos;s not your fault. The page encountered an error.
-      </p>
-      <Button
-        onClick={reset}
-        variant="default"
-        className="mt-4"
-      >
+    <section className="container-page flex min-h-[60vh] flex-col items-start justify-center gap-4 py-20">
+      <h1 className="head text-6xl">Something went wrong.</h1>
+      <p className="text-lg text-muted-foreground">Not your fault. Try again?</p>
+      <button type="button" onClick={reset} className="mt-2 inline-flex h-11 items-center rounded-full bg-foreground px-6 font-semibold text-surface">
         Try again
-      </Button>
-    </div>
+      </button>
+    </section>
   );
 }

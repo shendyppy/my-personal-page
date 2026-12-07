@@ -1,0 +1,75 @@
+/* The anatomy kit's drawing styles, light only, painted in the site palette.
+   Every solid takes its colour from one base, --m, set by a material class (m-tomato, m-sun ...).
+   The tones are worked out on the element that names the material, because a custom property
+   that reads another one is resolved where it is declared, not where it is used. */
+.iso,
+.mat {
+  --anatomy-top: color-mix(in oklab, var(--m) 62%, white);
+  --anatomy-shade-3: color-mix(in oklab, var(--m) 90%, white);
+  --anatomy-shade-2: var(--m);
+  --anatomy-shade-1: color-mix(in oklab, var(--m) 88%, var(--ink));
+  --anatomy-shade-0: color-mix(in oklab, var(--m) 76%, var(--ink));
+  --anatomy-lit-top: color-mix(in oklab, var(--m) 45%, white);
+  --anatomy-lit-shade: color-mix(in oklab, var(--m) 85%, white);
+  --anatomy-hi: color-mix(in oklab, var(--m) 18%, var(--ink));
+  --anatomy-mid: color-mix(in oklab, var(--m) 45%, var(--ink));
+  --anatomy-lo: color-mix(in oklab, var(--m) 62%, var(--ink));
+  --anatomy-faint: color-mix(in oklab, var(--m) 78%, var(--ink));
+  --anatomy-dot: color-mix(in oklab, var(--m) 30%, var(--ink));
+}
+.iso {
+  --m: var(--cream);
+  --anatomy-paper: var(--paper);
+  --anatomy-face: white;
+  --anatomy-lit: var(--ink);
+  --anatomy-halo: var(--ink);
+  --anatomy-halo-opacity: 0.22;
+  --anatomy-weight: 0.75px;
+}
+.m-cream { --m: var(--cream); }
+.m-wood { --m: color-mix(in oklab, var(--sun) 55%, var(--tomato)); }
+.m-tomato { --m: var(--tomato); }
+.m-sun { --m: var(--sun); }
+.m-brass { --m: color-mix(in oklab, var(--sun) 78%, var(--tomato)); }
+.m-violet { --m: var(--violet); }
+.m-teal { --m: var(--teal); }
+.m-leaf { --m: color-mix(in oklab, var(--teal) 70%, var(--sun)); }
+.m-rose { --m: var(--rose); }
+.m-sky { --m: var(--sky); }
+.m-paper { --m: var(--paper); }
+.m-ink { --m: color-mix(in oklab, var(--ink) 82%, white); }
+
+.iso-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.iso-svg path,
+.iso-svg circle,
+.iso-svg rect { vector-effect: non-scaling-stroke; }
+.iso-fill { fill: var(--anatomy-paper); stroke: none; }
+.iso-shade,
+.iso-top { stroke: none; }
+.iso-shade[data-shade="0"] { fill: var(--anatomy-shade-0); }
+.iso-shade[data-shade="1"] { fill: var(--anatomy-shade-1); }
+.iso-shade[data-shade="2"] { fill: var(--anatomy-shade-2); }
+.iso-shade[data-shade="3"] { fill: var(--anatomy-shade-3); }
+.iso-top { fill: var(--anatomy-top); }
+.iso-solid[data-lit] > .iso-top { fill: var(--anatomy-lit-top); }
+.iso-solid[data-lit] > .iso-shade { fill: var(--anatomy-lit-shade); }
+.iso-solid[data-lit] > .iso-edge { stroke: var(--anatomy-lit); }
+.iso-halo { fill: var(--anatomy-halo); stroke: none; filter: blur(9px); opacity: var(--anatomy-halo-opacity); transform: translateY(3px); }
+.iso-line { fill: none; stroke: var(--anatomy-lo); stroke-width: var(--anatomy-weight); stroke-linecap: round; stroke-linejoin: round; }
+.iso-line[data-tone="hi"] { stroke: var(--anatomy-hi); }
+.iso-line[data-tone="mid"] { stroke: var(--anatomy-mid); }
+.iso-line[data-tone="lo"] { stroke: var(--anatomy-lo); }
+.iso-line[data-tone="faint"] { stroke: var(--anatomy-faint); }
+.iso-line[data-tone="lit"] { stroke: var(--anatomy-lit); }
+.iso-line[data-flow] { stroke-dasharray: 2 6; animation: iso-flow 1600ms linear infinite; }
+.iso-dots circle { fill: var(--anatomy-dot); stroke: none; opacity: 0.32; }
+.iso-dots[data-tone="hi"] circle { opacity: 0.85; }
+.iso-dots[data-tone="mid"] circle { opacity: 0.55; }
+.iso-dots[data-tone="lo"] circle { opacity: 0.3; }
+.iso-dots circle[data-pulse] { animation: iso-pulse 1600ms steps(1, end) infinite; }
+@keyframes iso-flow { to { stroke-dashoffset: -32; } }
+@keyframes iso-pulse { 0%, 100% { opacity: 0.25; } 12% { opacity: 1; } 40% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) {
+  .iso-line[data-flow],
+  .iso-dots circle[data-pulse] { animation: none; }
+}
