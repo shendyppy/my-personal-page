@@ -1,0 +1,192 @@
+/* The machine sits straight on the page: no card, no frame, nothing underneath. */
+.sm-plate {
+  position: relative;
+  margin: 0;
+}
+
+/* The drawing and the callout of the part under the pointer, focus or a tap. --x and --y place the part, in
+   percent of the drawing. Phones get the card under the drawing; from 40rem it is pinned beside the part. The
+   drawing is capped so it shares the first screen with the intro. */
+.sm-stage {
+  position: relative;
+  container-type: inline-size;
+  max-width: calc((100svh - 16rem) * 640 / 470);
+  margin-inline: auto;
+  /* The drawing has ~5% of empty margin on each side; on large screens it spills by that much, so the drawn
+     machine itself lands on the container's edge and the hero's outer margins match. */
+  @media (width >= 64rem) { width: 111%; margin-inline: -5.5%; }
+}
+.sm-callout {
+  pointer-events: none;
+  animation: sm-callout-in 220ms var(--ease-out);
+}
+.sm-callout-dot {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1cqw * 470 / 640);
+  width: 0.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: var(--tomato);
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 7px color-mix(in oklab, var(--tomato) 30%, transparent);
+}
+.sm-callout-card {
+  margin: 0.75rem 7% 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--ink) 35%, transparent);
+}
+@media (width >= 40rem) {
+  .sm-callout { position: absolute; inset: 0; z-index: 10; }
+  .sm-callout-card {
+    position: absolute;
+    width: min(19rem, 46%);
+    margin: 0;
+    top: calc(var(--y) * 1% - 1.5rem);
+  }
+  .sm-callout[data-side="right"] .sm-callout-card { left: calc(var(--x) * 1% + 1.5rem); }
+  .sm-callout[data-side="left"] .sm-callout-card { right: calc(100% - var(--x) * 1% + 1.5rem); }
+  .sm-callout[data-rise] .sm-callout-card { top: auto; bottom: calc(100% - var(--y) * 1% - 1.5rem); }
+}
+@keyframes sm-callout-in { from { opacity: 0; translate: 0 6px; } }
+@media (prefers-reduced-motion: reduce) {
+  .sm-callout { animation: none; }
+}
+
+/* "psst… press me": a scribbled note with an arrow to the red button, until the machine first runs. */
+.sm-whisper {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1cqw * 470 / 640);
+  pointer-events: none;
+  color: var(--tomato);
+  /* The arrow's tip (6, 58 of 96 x 64) stops just above and right of the cap. */
+  & svg {
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.6rem;
+    translate: -6.25% 9.4%;
+    width: clamp(4rem, 12cqw, 7.5rem);
+    overflow: visible;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  & .sm-whisper-halo { stroke: var(--paper); stroke-width: 6; }
+  & span {
+    position: absolute;
+    left: clamp(4.2rem, 12.5cqw, 7.8rem);
+    bottom: clamp(3rem, 8.5cqw, 5.4rem);
+    padding: 0 0.25rem;
+    border-radius: 0.25rem;
+    background: color-mix(in oklab, var(--paper) 80%, transparent);
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: clamp(0.8rem, 2.2cqw, 1.15rem);
+    font-weight: 700;
+    font-style: italic;
+    rotate: -8deg;
+    transform-origin: left bottom;
+    animation: sm-whisper 2.4s var(--ease-out) infinite;
+  }
+}
+@keyframes sm-whisper {
+  0%, 70%, 100% { translate: 0 0; }
+  80% { translate: -3px 2px; }
+  90% { translate: 1px -1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sm-whisper span { animation: none; }
+}
+
+
+
+/* Inside the drawing */
+.sm-lamp circle {
+  fill: var(--m);
+  stroke: var(--anatomy-hi);
+  stroke-width: 0.6px;
+}
+.sm-paper {
+  fill: var(--paper);
+  stroke: color-mix(in oklab, var(--ink) 30%, var(--paper));
+  stroke-width: 0.5px;
+}
+.sm-rule {
+  stroke: color-mix(in oklab, var(--ink) 40%, var(--paper));
+  stroke-width: 1.2px;
+  stroke-linecap: round;
+}
+.sm-rule-head {
+  stroke: var(--violet);
+  stroke-width: 2px;
+}
+.sm-ui rect { stroke: none; }
+.sm-ui .ui-bar { fill: var(--violet); }
+.sm-ui .ui-side { fill: color-mix(in oklab, var(--sky) 70%, white); }
+.sm-ui .ui-ink { fill: var(--ink); }
+.sm-ui .ui-card { fill: white; stroke: color-mix(in oklab, var(--ink) 20%, white); stroke-width: 0.5px; }
+.sm-ui .ui-chip-0 { fill: var(--violet); }
+.sm-ui .ui-chip-1 { fill: var(--sun); }
+.sm-ui .ui-chip-2 { fill: var(--teal); }
+.sm-ui .ui-cta { fill: var(--tomato); }
+.sm-ui .ui-track { fill: color-mix(in oklab, var(--ink) 15%, white); }
+.sm-ui .ui-fill { fill: var(--teal); }
+
+.sm-button { cursor: pointer; }
+
+/* A part under the pointer or keyboard focus glows in the accent. */
+.sm-plate [data-part],
+.sm-button { outline: none; transition: filter 200ms var(--ease-out); }
+.sm-plate [data-part]:hover,
+.sm-plate [data-part]:focus-visible,
+.sm-button:hover,
+.sm-button:focus-visible {
+  filter: drop-shadow(0 0 1.5px var(--paper)) drop-shadow(0 0 4px color-mix(in oklab, var(--tomato) 70%, transparent));
+}
+.sm-cable { stroke-width: 2.6px; }
+/* On phones the drawing grows past the card's padding so its small parts stay readable. */
+@media (width < 40rem) {
+  .sm-plate { overflow: hidden; }
+  .sm-stage { width: 114%; max-width: none; margin-inline: -7%; }
+}
+
+/* Between pages: the two gears turn over a veil of the page colour (RouteGear). */
+.route-gear {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklab, var(--background) 72%, transparent);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out), visibility 0s 200ms;
+  &[data-busy] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 200ms var(--ease-out);
+  }
+  & svg { width: 7rem; overflow: visible; }
+  & path {
+    fill: color-mix(in oklab, var(--sun) 78%, var(--tomato));
+    stroke: var(--ink);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+    transform-box: view-box;
+  }
+  & .rg-big { transform-origin: 0 0; animation: rg-spin 1.6s linear infinite; }
+  & .rg-small { transform-origin: 16px 0; animation: rg-spin 1.0667s linear infinite reverse; }
+  & circle { fill: var(--ink); }
+}
+@keyframes rg-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .route-gear path { animation: none; }
+}

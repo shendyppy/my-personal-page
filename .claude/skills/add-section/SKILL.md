@@ -1,64 +1,56 @@
 ---
 name: add-section
-description: Add a brand-new page section (Hero variant, Testimonials, Blog teaser, etc.) wired into the landing page with proper atomic decomposition + animation hooks. Use when Shenks asks to add a new visible block to the landing page.
+description: Add a brand-new page section (Hero variant, Testimonials, Blog teaser, etc.) wired into the landing page with proper atomic decomposition and CSS-only motion. Use when Shenks asks to add a new visible block to the landing page.
 ---
 
 # Adding a new landing-page section
 
 ## Decision tree
 
-- **Backed by DB content?** → also follow the `add-content-model` skill first, then come back here for the UI piece.
-- **Static content?** → put copy in `src/data/<section>.ts` and skip the DB layer.
-- **Reuses existing data?** → just add the component; pull data via existing `queryKeys.*`.
+- **New copy or data?** → add typed data to `src/content/site.ts` (or a new file in `src/content/` if it is large) and import it in the section. There is no database: content ships with a deploy.
+- **Reuses existing data?** → just add the component and import the existing export from `src/content/`.
+- **Restates the CV (titles, dates, numbers)?** → it must match the CV word for word; see the `update-cv` skill.
 
 ## Component layout
 
 ```
-src/components/sections/<name>.tsx              ← orchestrator (client)
-src/components/molecules/<Name>Card.tsx         ← if section has repeated cards
+src/components/sections/home/<Name>.tsx         ← the section (server component)
+src/components/molecules/<Name>Card.tsx         ← if the section has repeated cards
 src/components/atoms/<Name>Badge.tsx            ← any reusable primitive that doesn't fit existing atoms
 ```
 
-Skeleton:
+Skeleton (server component, no hooks):
 
 ```tsx
-"use client";
-import { motion, useReducedMotion } from "framer-motion";
-import { useQuery } from "@tanstack/react-query";
-import { queryKeys } from "@/lib/query-keys";
-import { SectionContainer } from "@/components/atoms/SectionContainer";
-import { GradientHeading } from "@/components/atoms/GradientHeading";
+import { SectionHead } from "@/components/atoms/SectionHead";
+import { ITEMS } from "@/content/site";
 
-export function NewSection() {
-  const { data } = useQuery({ queryKey: queryKeys.<x>, queryFn: () => fetch("/api/<x>").then(r => r.json()) });
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <SectionContainer id="<x>">
-      <GradientHeading>Title</GradientHeading>
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-      >
-        {/* content */}
-      </motion.div>
-    </SectionContainer>
-  );
-}
+export const NewSection = () => (
+  <section id="<x>" className="container-page py-20">
+    <SectionHead kicker="Kicker" title="Heading." />
+    <ul className="grid gap-6 md:grid-cols-2">
+      {ITEMS.map((item) => (
+        <li key={item.name} className="card lift p-6">
+          {item.name}
+        </li>
+      ))}
+    </ul>
+  </section>
+);
 ```
+
+See `Experience.tsx` for a full example.
 
 ## Wire-up checklist
 
 1. Add the section to `app/page.tsx` (between existing sections).
-2. If DB-backed, add `prefetchQuery` to `app/page.tsx`.
-3. Register section ID in `constants/config.ts` → `SECTION_IDS` so it's reachable via `scrollToSection()`.
-4. If it should appear in `Navigation`, add a nav link.
-5. Add a content rendering check in `npm run dev`.
+2. Give it an `id` and, if it should be reachable from the header, add a link to `NAV` in `components/organisms/SiteHeader.tsx`.
+3. Run `npm run dev` and check 1440x900, 390x844 and 360x640 for no horizontal overflow.
+4. Run `npm run lint && npx tsc --noEmit && npm test`.
 
 ## Animation conventions to respect
 
-- **Wrap section reveal** with Framer Motion `whileInView` — never use the legacy `useIntersectionObserver` + Tailwind `opacity-0/translate-y-8` toggle (that's the old pattern).
-- **Respect reduced motion** via `useReducedMotion()` for any non-essential motion.
-- **Decorative ambient motion** (floating blobs, gradient shifts) stays in Tailwind keyframes — they're already cheap.
+- **CSS only.** Hover lifts use `lift` / `--ease-spring`, fades use `--ease-out`. Decorative loops (squiggle, wave, tile pop) are keyframes in `globals.css`. No animation libraries.
+- **Never hide copy behind motion.** Content must be legible without any animation running.
+- **Respect reduced motion:** any new keyframe or transition must be covered by the reduced-motion block at the end of `globals.css`.
+- **Colours come from tokens** on `:root` — never hardcode hex in the component.

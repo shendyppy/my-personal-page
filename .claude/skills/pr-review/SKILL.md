@@ -12,8 +12,8 @@ Use this skill when reviewing code changes (yours or someone else's), writing PR
 Same format as a commit message — `<type>(<scope>): <subject>`. If the PR contains multiple commits, the title summarizes the overall intent. Max ~70 chars.
 
 ```
-feat(hero): add mobile desktop-experience nudge with tilt
-fix(skills): resolve Three.js canvas resize stuck at 577px
+feat(hero): add squiggle underline and waving emoji
+fix(projects): correct case-study banner dimensions
 ```
 
 ## PR description
@@ -32,10 +32,9 @@ One or two sentences describing what this PR does and why.
 
 ## Test plan
 
-- [ ] `npm run build` passes
-- [ ] Verified on mobile / tablet / desktop
-- [ ] Light and dark theme checked
-- [ ] (if applicable) Tested resize behavior
+- [ ] `npm run lint && npx tsc --noEmit && npm test && npm run build` passes
+- [ ] Checked 1440x900, 390x844 and 360x640 for no horizontal overflow
+- [ ] (if applicable) Content checked against the CV
 - [ ] (if applicable) Tested reduced-motion
 ```
 
@@ -47,29 +46,27 @@ When reviewing a PR (or self-reviewing), check each of these areas:
 
 - [ ] Atomic design boundaries respected — no sideways imports
 - [ ] Server Components by default — `"use client"` only where truly needed
-- [ ] No `useEffect + fetch` — TanStack Query pattern used
-- [ ] Query return types in `server/queries/*` updated if schema changed; new enum values labelled in `constants/labels.ts`
+- [ ] No `useEffect + fetch` — content is typed data imported from `src/content/`
+- [ ] Content matches the CV word for word (titles, dates, numbers in `src/content/`); screenshot width/height are real
 - [ ] No commented-out code in the diff
 
 ### Visual & UX
 
-- [ ] Both themes tested — nothing breaks on light or dark
 - [ ] Responsive at all breakpoints — mobile / sm / md / lg / xl
 - [ ] No horizontal overflow or clipped decorations
-- [ ] Motion uses shared vocabulary (Framer springs, Tailwind keyframes)
-- [ ] `prefers-reduced-motion` respected for non-essential animations
-- [ ] 3D elements lazy-loaded and skipped on mobile
+- [ ] Motion is CSS only and uses the shared tokens (`--ease-spring`, `--ease-out`) and keyframes
+- [ ] Reduced motion honoured — new motion is covered by the reduced-motion block at the end of `globals.css`
 
 ### Code quality
 
-- [ ] No magic numbers — values lifted to tokens or constants
+- [ ] No magic numbers, no hardcoded hex — values lifted to tokens or constants
 - [ ] No dead imports, unused variables, or orphaned files
 - [ ] Naming is descriptive — component names match what they render
 - [ ] Props are typed — no `any`, no implicit typing where explicit is clearer
 
 ### Performance
 
-- [ ] Heavy dependencies (Three.js, Spline) lazy-loaded with `dynamic()`
+- [ ] No new heavy dependency for something CSS or a few lines can do
 - [ ] Images use `next/image` with WebP format
 - [ ] No unnecessary re-renders (stable callbacks, proper deps arrays)
 
@@ -88,36 +85,23 @@ When reviewing a PR (or self-reviewing), check each of these areas:
 
 ## Testing guidance
 
-This project supports two levels of testing:
+Unit tests run with `npm test`. E2E is optional — add Playwright only for a flow worth guarding.
 
-### Unit tests (Vitest / Jest)
+### Unit tests (Vitest)
 
 Good candidates:
 - Utility functions (`lib/utils.ts`)
-- Custom hooks (`hooks/useTilt.tsx`, `hooks/useResponsive.tsx`)
-- Data transformations (filtering, sorting, grouping logic)
+- Custom hooks (`hooks/useWibClock.ts`)
+- Content invariants (`src/content/content.test.ts`) and data transformations
 - Type guards and validators
 
-### E2E tests (Playwright)
+### E2E tests (Playwright, optional)
 
 Good candidates:
 - Navigation flows (click nav link → scrolls to section)
-- Theme toggle (click → classes change, persists on reload)
 - Responsive behavior (resize → layout changes correctly)
-- 3D scene loading (canvas element appears on desktop, hidden on mobile)
-- Mobile nudge card (appears on small viewport, dismissible)
+- The Breakdown toy (steps advance, nothing needed to read the page)
 
 ### Test file conventions
 
-```
-apps/web/
-├── __tests__/          # unit tests (mirrors src/ structure)
-│   ├── hooks/
-│   ├── lib/
-│   └── components/
-├── e2e/                # Playwright specs
-│   ├── navigation.spec.ts
-│   ├── theme.spec.ts
-│   └── responsive.spec.ts
-└── playwright.config.ts
-```
+Unit tests are co-located with the code as `src/**/*.test.{ts,tsx}`. If Playwright specs are added, keep them in `apps/web/e2e/`.
