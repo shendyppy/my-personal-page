@@ -5,19 +5,19 @@ import { ReportFigure } from "@/components/atoms/ReportFigure";
 import { KIND_LABEL, type Kind, type Project } from "@/content/projects";
 import { cn } from "@/lib/utils";
 
-/** Each kind keeps one colour: the lead number and the tag. */
-const KIND_TINT: Record<Kind, { num: string; tag: string }> = {
-  product: { num: "text-violet", tag: "bg-surface text-violet ring-1 ring-violet/30" },
-  engineering: { num: "text-teal", tag: "bg-surface text-teal ring-1 ring-teal/30" },
-  side: { num: "text-rose", tag: "bg-surface text-rose ring-1 ring-rose/30" },
+/** Each kind keeps one colour: the contribution focus and the tag. */
+const KIND_TINT: Record<Kind, { accent: string; tag: string }> = {
+  product: { accent: "text-violet", tag: "bg-surface text-violet ring-1 ring-violet/30" },
+  engineering: { accent: "text-teal", tag: "bg-surface text-teal ring-1 ring-teal/30" },
+  side: { accent: "text-rose", tag: "bg-surface text-rose ring-1 ring-rose/30" },
 };
 
 /**
  * One selected-work row, the same for every project: a thumbnail (the first
- * screenshot, or a small drawing for a project that can show no screens), the outcome, title and summary, then role, place and kind.
+ * screenshot, or a small drawing for a project that can show no screens), the contribution focus,
+ * title and summary, then role, place and kind.
  */
 export const ProjectRow = ({ project }: { project: Project }) => {
-  const [lead] = project.metrics;
   const [shot] = project.shots;
   return (
     <li className="border-t border-line first:border-t-0">
@@ -40,9 +40,8 @@ export const ProjectRow = ({ project }: { project: Project }) => {
           )}
         </div>
         <div>
-          <p className="flex flex-wrap items-baseline gap-x-3">
-            <span className={cn("head text-4xl", KIND_TINT[project.kind].num)}>{lead.value}</span>
-            <span className="text-sm text-muted-foreground">{lead.label}</span>
+          <p className={cn("text-xs font-bold uppercase tracking-[0.12em]", KIND_TINT[project.kind].accent)}>
+            {project.focus}
           </p>
           <h3 className="head mt-2 text-3xl underline-offset-4 group-hover:underline group-focus-visible:underline">{project.title}</h3>
           <p className="mt-3 max-w-xl text-muted-foreground text-pretty">{project.summary}</p>

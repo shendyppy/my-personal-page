@@ -26,8 +26,17 @@ describe("content", () => {
     expect(existsSync(publicFile(CV_PATH))).toBe(true);
   });
 
-  it("keeps the breakdown toy in step with the EngaugeMetrics numbers", () => {
-    const metrics = PROJECTS.find((p) => p.slug === "engaugemetrics")!.metrics.map((m) => m.value);
-    for (const { count } of STEPS.slice(2)) expect(metrics).toContain(String(count));
+  it("gives every project a contribution focus, highlights, and valid breakdown counts", () => {
+    for (const project of PROJECTS) {
+      expect(project.focus.trim().length).toBeGreaterThan(0);
+      expect(project.highlights.length).toBeGreaterThan(0);
+      for (const h of project.highlights) {
+        expect(h.label.trim().length).toBeGreaterThan(0);
+        expect(h.detail.trim().length).toBeGreaterThan(0);
+      }
+    }
+    for (const step of STEPS) {
+      expect(step.count).toBeGreaterThan(0);
+    }
   });
 });

@@ -323,6 +323,48 @@ html:has(.zoom[open]) {
   bottom: calc(100% + 0.5rem);
   transform-origin: bottom left;
 }
+/* The music tooltip pops in from the button on a spring and leaves faster, like `.tip`
+   above; the reduced-motion block at the top of the file stills it. */
+.bgm-tip {
+  opacity: 0;
+  transform: translateY(0.5rem) scale(0.85);
+  transform-origin: bottom left;
+  transition:
+    transform 160ms ease-in,
+    opacity 160ms ease-in;
+}
+.bgm:hover .bgm-tip,
+.bgm:focus-within .bgm-tip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    transform 450ms var(--ease-spring),
+    opacity 250ms var(--ease-out);
+}
+.bgm-btn[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--rose);
+  animation: to-top-pulse 2.2s var(--ease-out) infinite;
+}
+.bgm-eq span {
+  transform-origin: bottom;
+  animation: bgm-eq 0.9s var(--ease-out) infinite alternate;
+}
+.bgm-eq span:nth-child(2) {
+  animation-delay: 0.2s;
+  animation-duration: 0.75s;
+}
+.bgm-eq span:nth-child(3) {
+  animation-delay: 0.4s;
+  animation-duration: 1.05s;
+}
+@keyframes bgm-eq {
+  0% { transform: scaleY(0.35); }
+  100% { transform: scaleY(1); }
+}
 
 /* Back to top: pops in on a spring once the first screen is passed, shrinks away fast, and a soft ring keeps
    leaving it while it waits. */

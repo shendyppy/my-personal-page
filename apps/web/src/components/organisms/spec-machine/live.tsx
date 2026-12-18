@@ -7,58 +7,75 @@ import { CUES, cue } from "@/lib/sound";
 
 import { Callout } from "./Callout";
 import { BUTTON_AT, type PartKey } from "./parts";
-import { BELT_Z, CARD, GEARS, gearAngles, gearPaths, OUTPUTS, P, PUSH, PUSH_X, RIB_GAP, SIDE, STACK_UNIT, TRAY_WALL, TRAY_Y } from "./view";
+import { BELT_Z, CARD, GEARS, gearAngles, gearPaths, OUTPUTS, P, PUSH, PUSH_X, RIB_GAP, STACK_UNIT, TRAY_Y } from "./view";
 
-/* The run, as a pure timeline: nine cards leave the slot, ride the belt to their pusher, are swept
-   over their tray and land on its stack. Each tray gets three cards; its stack and counter grow by a
-   third with each one, so the counters end on the true numbers. */
+/* The run, as a pure timeline: nine cards emerge from the slot, ride the belt without colliding with
+   an extended pusher, are swept over their tray, and drop behind the tray's front wall directly onto
+   the stack as the prototype monitor fills. */
 
-const READ = 1.1; // seconds the request spends in the hopper and the gears
-const GAP = 0.55; // seconds between cards
-const SPEED = 80; // belt speed, units per second
-const SWEEP = 0.45;
-const RETRACT = 0.4;
-const DROP = 0.35;
-const GROW = 0.45;
+const RESET = 0.45; // seconds at the start of a run to smoothly clear resting stacks
+const READ = 1.0; // seconds the request spends in the hopper and the gears
+const GAP = 0.96; // seconds between card spawns (guarantees each pusher retracts before the next card passes)
+const SPEED = 78; // belt speed, units per second
+const SWEEP = 0.3;
+const RETRACT = 0.26;
+const DROP = 0.28;
+const GROW = 0.32;
 const CARDS = 9;
-const START_X = SIDE + CARD.w / 2 + 1;
+const START_X = -56; // starts inside the body slot, clipped cleanly at the slot opening
 
-const ease = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 const clamp = (u: number) => Math.min(1, Math.max(0, u));
+const ease = (u: number) => {
+  const c = clamp(u);
+  return c * c * (3 - 2 * c);
+};
+const easeOut = (u: number) => 1 - (1 - clamp(u)) ** 3;
+const easeIn = (u: number) => {
+  const c = clamp(u);
+  return c * c;
+};
 
-const TIMES = Array.from({ length: CARDS }, (_, k) => {
+export const TIMES = Array.from({ length: CARDS }, (_, k) => {
   const tray = k % 3;
   const spawn = READ + k * GAP;
   const arrive = spawn + (PUSH_X[tray] - START_X) / SPEED;
   const swept = arrive + SWEEP;
   return { tray, spawn, arrive, swept, landed: swept + DROP };
 });
-export const END = Math.max(...TIMES.map((c) => c.landed)) + GROW + 0.4;
+export const END = Math.max(...TIMES.map((c) => c.landed)) + GROW + 0.35;
 const LAST_ARRIVAL = Math.max(...TIMES.map((c) => c.arrive));
 
 export function fractions(t: number) {
   return OUTPUTS.map((_, i) => TIMES.filter((c) => c.tray === i).reduce((sum, c) => sum + ease((t - c.landed) / GROW), 0) / 3);
 }
 
-function pusherAt(i: number, t: number) {
+export function pusherAt(i: number, t: number) {
   let out = 0;
   for (const c of TIMES) {
     if (c.tray !== i) continue;
-    if (t >= c.arrive && t < c.swept) out = Math.max(out, ease((t - c.arrive) / SWEEP));
+    if (t >= c.arrive && t < c.swept) out = Math.max(out, easeOut((t - c.arrive) / SWEEP));
     else if (t >= c.swept && t < c.swept + RETRACT) out = Math.max(out, 1 - ease((t - c.swept) / RETRACT));
   }
   return out * PUSH;
 }
 
-function cardAt(k: number, t: number) {
+export function beltCardAt(k: number, t: number) {
   const c = TIMES[k];
-  if (t < c.spawn || t >= c.landed) return null;
-  const x = PUSH_X[c.tray];
-  if (t < c.arrive) return { dx: START_X + SPEED * (t - c.spawn) - PUSH_X[0], dy: 0, dz: 0, alpha: clamp((t - c.spawn) / 0.2) };
-  if (t < c.swept) return { dx: x - PUSH_X[0], dy: Math.max(0, pusherAt(c.tray, t) - 1), dz: 0, alpha: 1 };
-  const top = Math.max(2 + OUTPUTS[c.tray].count * STACK_UNIT, TRAY_WALL + 1);
-  const u = (t - c.swept) / DROP;
-  return { dx: x - PUSH_X[0], dy: PUSH - 1, dz: -(BELT_Z[1] - top) * ease(u), alpha: 1 - u };
+  if (t < c.spawn || t >= c.swept) return null;
+  if (t < c.arrive) return { dx: START_X + SPEED * (t - c.spawn) - PUSH_X[0], dy: 0 };
+  return { dx: PUSH_X[c.tray] - PUSH_X[0], dy: Math.max(0, pusherAt(c.tray, t) - 1) };
+}
+
+function trayDropAt(i: number, t: number, stackH: number) {
+  for (const c of TIMES) {
+    if (c.tray !== i || t < c.swept || t >= c.landed) continue;
+    const u = (t - c.swept) / DROP;
+    const stackTop = 2 + stackH;
+    const dz = -(BELT_Z[1] - stackTop) * easeIn(u);
+    const alpha = u > 0.85 ? (1 - u) / 0.15 : 1;
+    return { dx: PUSH_X[i] - PUSH_X[0], dy: PUSH - 1, dz, alpha };
+  }
+  return null;
 }
 
 
@@ -95,6 +112,7 @@ export function SpecMachineLive({ summary, children }: { summary: string; childr
     let runAt: number | null = null; // seconds into the current run, or null at rest
     let turn = 0;
     let spin = 0.35;
+    let beltSpeed = 0;
     let ribs = 0;
     let visible = false;
     let frame = 0;
@@ -103,10 +121,16 @@ export function SpecMachineLive({ summary, children }: { summary: string; childr
     const heights = [NaN, NaN, NaN];
 
     const pose = (t: number | null) => {
-      const f = t === null ? [1, 1, 1] : fractions(t);
+      const f =
+        t === null
+          ? [1, 1, 1]
+          : t < RESET
+            ? [1 - ease(t / RESET), 1 - ease(t / RESET), 1 - ease(t / RESET)]
+            : fractions(t);
+
       OUTPUTS.forEach((o, i) => {
         const h = Math.max(0.3, o.count * STACK_UNIT * f[i]);
-        // A stack is rebuilt only while it grows; at rest and between cards it keeps its paths.
+        // A stack is rebuilt only while it grows or resets; at rest and between cards it keeps its paths.
         if (Math.abs(h - heights[i]) >= 0.01) {
           heights[i] = h;
           const stack = q(`stack-${i}`);
@@ -119,22 +143,34 @@ export function SpecMachineLive({ summary, children }: { summary: string; childr
               .join(""),
           );
         }
-        const lit = t === null ? 1 : 0.3 + 0.7 * Math.max(0, ...TIMES.filter((c) => c.tray === i).map((c) => 1 - Math.abs(t - c.landed) / 0.35));
+        const drop = t === null ? null : trayDropAt(i, t, h);
+        const dropEl = q(`drop-${i}`);
+        dropEl?.setAttribute("opacity", drop ? drop.alpha.toFixed(2) : "0");
+        if (drop) dropEl?.setAttribute("transform", translateAlong(P, [drop.dx, drop.dy, drop.dz]));
+
+        const flash = t === null ? 0 : Math.max(0, ...TIMES.filter((c) => c.tray === i).map((c) => 1 - Math.abs(t - c.landed) / 0.35));
+        const lit = t === null ? 1 : clamp(0.25 + 0.5 * f[i] + 0.55 * flash);
         q(`lamp-${i}`)?.setAttribute("opacity", lit.toFixed(2));
+        q(`ui-card-${i}`)?.setAttribute("opacity", t === null ? "1" : (0.35 + 0.65 * clamp(f[i] * 1.4)).toFixed(2));
+
         const dy = t === null ? 0 : pusherAt(i, t);
         const along = translateAlong(P, [0, dy, 0]);
         q(`rod-${i}`)?.setAttribute("transform", along);
         q(`paddle-${i}`)?.setAttribute("transform", along);
       });
+
+      const avg = (f[0] + f[1] + f[2]) / 3;
+      q("ui-fill")?.setAttribute("width", (t === null ? 17 : Math.max(0.5, 17 * avg)).toFixed(2));
+
       for (let k = 0; k < CARDS; k++) {
         const card = q(`card-${k}`);
-        const c = t === null ? null : cardAt(k, t);
-        card?.setAttribute("opacity", c ? c.alpha.toFixed(2) : "0");
-        if (c) card?.setAttribute("transform", translateAlong(P, [c.dx, c.dy, c.dz]));
+        const c = t === null ? null : beltCardAt(k, t);
+        card?.setAttribute("opacity", c ? "1" : "0");
+        if (c) card?.setAttribute("transform", translateAlong(P, [c.dx, c.dy, 0]));
       }
       const press = t !== null && t < 0.24 ? Math.sin((Math.PI * t) / 0.24) * 2.4 : 0;
       q("cap")?.setAttribute("transform", translateAlong(P, [0, 0, -press]));
-      const jiggle = t !== null && t < READ ? Math.sin(t * 22) * 0.8 * (1 - t / READ) : 0;
+      const jiggle = t !== null && t < READ ? Math.sin(t * 24) * 0.65 * (1 - t / READ) - Math.sin((Math.PI * t) / READ) * 1.6 : 0;
       q("pile")?.setAttribute("transform", translateAlong(P, [0, 0, jiggle]));
       q("ribs")?.setAttribute("transform", translateAlong(P, [ribs, 0, 0]));
       const angles = gearAngles(turn);
@@ -146,13 +182,17 @@ export function SpecMachineLive({ summary, children }: { summary: string; childr
       last = now;
       if (runAt !== null) {
         runAt += dt;
-        if (runAt >= TIMES[0].spawn && runAt < LAST_ARRIVAL) ribs = (ribs + SPEED * dt) % RIB_GAP;
         if (runAt >= END) {
           runAt = null;
           cue(CUES.done);
           announce(`Done: ${summary}`);
         }
       }
+      const activeBelt = runAt !== null && runAt >= TIMES[0].spawn - 0.25 && runAt < LAST_ARRIVAL + 0.15;
+      const targetBelt = activeBelt ? SPEED : 0;
+      beltSpeed += (targetBelt - beltSpeed) * (1 - Math.exp(-dt * 8));
+      if (beltSpeed > 0.2) ribs = (ribs + beltSpeed * dt) % RIB_GAP;
+
       const target = runAt === null ? 0.35 : runAt < LAST_ARRIVAL + 0.6 ? 2.6 : 0.6;
       spin += (target - spin) * (1 - Math.exp(-dt * 3));
       turn += spin * dt;

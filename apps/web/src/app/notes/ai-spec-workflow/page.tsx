@@ -7,7 +7,7 @@ import { StepList } from "@/components/organisms/StepList";
 
 export const metadata: Metadata = {
   title: "The AI-assisted spec workflow",
-  description: "How a raw request becomes sprint-ready tasks in days: where AI drafts, where I decide, and Speq, the docs hub, CLI and AI skills built for it.",
+  description: "How a raw request becomes sprint-ready tasks: where AI drafts, where I decide, and Speq, the docs hub, CLI and AI skills built for it.",
 };
 
 const CHART = `
@@ -70,25 +70,32 @@ export default function AiSpecWorkflow() {
       <header className="mt-8 max-w-4xl">
         <h1 className="head text-5xl sm:text-7xl">The AI-assisted spec workflow</h1>
         <p className="mt-5 max-w-2xl text-xl text-pretty">
-          How a raw request becomes sprint-ready tasks in days instead of a sprint. AI does the drafting; I do the
-          deciding.
+          How a raw request becomes sprint-ready tasks without losing product intent. AI handles the structured drafting;
+          I make the product decisions.
         </p>
       </header>
 
       <div className="mt-12 grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-        <div className="rounded-2xl border border-line bg-surface p-4 lg:sticky lg:top-24">
+        <div className="rounded-2xl border border-line bg-surface p-4">
           <Flowchart chart={CHART} label="From raw request to interview, brief, PRD, stories, prototype, tasks, tickets, build and testing, with an impact check when a rule changes." />
         </div>
-        <StepList steps={STEPS.map(([title, body]) => ({ title, body }))} />
+        <div className="lg:sticky lg:top-24">
+          <StepList steps={STEPS.map(([title, body]) => ({ title, body }))} />
+        </div>
       </div>
 
       <section className="mt-24">
         <p className="kicker mb-3">The tooling</p>
-        <h2 className="head max-w-3xl text-4xl sm:text-5xl">Speq: a docs hub we built for it</h2>
-        <p className="mt-5 max-w-2xl text-lg text-pretty">
+        <h2 className="head text-4xl sm:text-5xl">Speq: a docs hub we built for it</h2>
+        <p className="mt-5 text-lg text-pretty">
           The workflow does not live in chat windows. Together with the engineers on the team I built Speq: a home for
           the specs, a command line to move them, and AI skills that know their format. Engineers pull a task&apos;s
-          context the way they pull code, and a changed rule shows what it breaks before anyone ships against it.
+          context the way they pull code, and a changed rule shows what it breaks before anyone ships against it. This
+          workflow is how we structured and handed off the EngaugeMetrics platform revamp.{" "}
+          <Link href="/projects/engaugemetrics" className="font-semibold text-accent underline underline-offset-4">
+            Read the case study
+          </Link>
+          .
         </p>
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {TOOLING.map((part) => (
@@ -110,14 +117,6 @@ export default function AiSpecWorkflow() {
           ))}
         </div>
       </section>
-
-      <p className="mt-14 max-w-2xl text-lg text-pretty">
-        It is how the EngaugeMetrics revamp got to 15 epics, 300 stories and 121 tasks in about three weeks.{" "}
-        <Link href="/projects/engaugemetrics" className="font-semibold text-accent underline underline-offset-4">
-          Read the case study
-        </Link>
-        .
-      </p>
     </article>
   );
 }

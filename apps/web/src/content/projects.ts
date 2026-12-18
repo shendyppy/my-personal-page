@@ -12,9 +12,12 @@ export type Project = {
   role: string;
   period: string;
   domain: string;
-  /** One line for the card: what it is and what changed. */
+  /** One line for the card: what it is and the contribution. */
   summary: string;
-  metrics: { value: string; label: string }[];
+  /** Short label describing the nature of the contribution on the Selected Work card. */
+  focus: string;
+  /** Ownership, system scope, and workflow highlights for the case study aside. */
+  highlights: { label: string; detail: string }[];
   stack: string[];
   problem: string;
   /** The flow: what I did, in order. */
@@ -39,12 +42,21 @@ export const PROJECTS: Project[] = [
     period: "Sep 2026 – Present",
     domain: "HR Tech, Assessment",
     summary:
-      "Defined the full revamp of an assessment platform, from brief to sprint-ready engineering tasks in about 3 weeks.",
-    metrics: [
-      { value: "15", label: "epics" },
-      { value: "300", label: "user stories" },
-      { value: "121", label: "engineering tasks" },
-      { value: "~3 wks", label: "from brief to backlog" },
+      "Defined the end-to-end product architecture, access model, and engineering-ready specifications for a full assessment platform revamp.",
+    focus: "Product definition & prototyping",
+    highlights: [
+      {
+        label: "Ownership",
+        detail: "End-to-end product definition for the revamp, from roadmap framing to engineering handover.",
+      },
+      {
+        label: "System scope",
+        detail: "Aligned specs across assessment engine, item bank, test delivery, reporting, licensing, and access control.",
+      },
+      {
+        label: "Workflow",
+        detail: "Paired an AI-assisted spec workflow with clickable frontend prototypes to validate risky flows early.",
+      },
     ],
     stack: ["PRDs", "Acceptance criteria", "Data model", "Claude Code", "Vite", "Bun"],
     problem:
@@ -56,7 +68,7 @@ export const PROJECTS: Project[] = [
       },
       {
         title: "Map who can do what",
-        body: "Wrote the role and access guide: 10 roles across platform, organisation and workspace level, so every story answers 'who can do this?' the same way.",
+        body: "Defined the role and access guide across platform, organisation, and workspace levels so every story answers 'who can do this?' the same way.",
       },
       {
         title: "Trace the participant journey",
@@ -64,15 +76,15 @@ export const PROJECTS: Project[] = [
       },
       {
         title: "Break it down",
-        body: "Split the platform into 15 epics, 300 user stories with acceptance criteria and 121 engineering tasks for the first handover backlog.",
+        body: "Decomposed the platform into cohesive epics, user stories with testable acceptance criteria, and engineering tasks ready for implementation handover.",
       },
       {
         title: "Prototype the risky flows",
-        body: "Built clickable prototypes of sign-in (9 states, from wrong password to an expired invite), the answer sheet, the form builder and the console, so stakeholders tried the scope while the backend was still being built.",
+        body: "Built clickable prototypes of sign-in edge states (from wrong password to an expired invite), the answer sheet, the form builder, and the console, so stakeholders could validate the scope while the backend was still being built.",
       },
       {
         title: "Run the sprints",
-        body: "Planned four two-week sprints and tracked them in a live tracker and a testing report.",
+        body: "Planned initial two-week sprint cycles and tracked delivery through a live tracker and a testing report.",
       },
     ],
     flow: {
@@ -89,11 +101,11 @@ flowchart TD
       `,
     },
     learned:
-      "Moving drafting and breakdown into an AI-assisted, spec-driven workflow cut spec preparation from a full sprint for a handful of stories to a few days per complete epic. The time saved went into the part AI cannot do: deciding what the product should not do.",
+      "Moving specification drafting and decomposition into an AI-assisted, spec-driven workflow removed repetitive overhead from documentation. That freed up time for the part AI cannot do: clarifying ambiguous business rules and deciding what the product should not build.",
     shots: [
       shot("/assets/img/projects/engaugemetrics/signin-builder.webp", "Form builder for a test component", 1240, 920),
       shot("/assets/img/projects/engaugemetrics/signin-test-design.webp", "A published test design", 1240, 920),
-      shot("/assets/img/projects/engaugemetrics/signin-item-bank.webp", "Item bank with twelve items", 1240, 920),
+      shot("/assets/img/projects/engaugemetrics/signin-item-bank.webp", "Item bank prototype with sample items", 1240, 920),
     ],
     note: "Each screen pairs the EnGauge sign-in prototype with one tool, all with sample data. The production product and the specs stay internal to Daya Dimensi Indonesia.",
   },
@@ -106,15 +118,25 @@ flowchart TD
     period: "Feb 2022 – Aug 2026",
     domain: "HR Tech: assessment, learning, talent and AI",
     summary:
-      "Frontends for six HR Tech apps: assessment, learning, career discovery, talent analytics and AI.",
-    metrics: [
-      { value: "80+", label: "features in production" },
-      { value: "6", label: "products" },
-      { value: "4.5 yrs", label: "on the suite" },
+      "Frontend architecture and production delivery across enterprise HR Tech products for assessment, learning, career discovery, talent analytics, and AI.",
+    focus: "Frontend architecture & suite delivery",
+    highlights: [
+      {
+        label: "Products",
+        detail: "Built and maintained production interfaces across EnGauge, Learning Hub, DASH SaaS, WISH, ACELENTS, and PortrAI.",
+      },
+      {
+        label: "Technical depth",
+        detail: "Delivered real-time WebSocket modules, live video assessment sessions, facial recognition, and dynamic org charts.",
+      },
+      {
+        label: "Product shift",
+        detail: "Tracing production bugs back to planning gaps directly shaped my move into product definition.",
+      },
     ],
     stack: ["React", "TypeScript", "Redux", "Ant Design", "Firebase", "WebSocket", "Vite"],
     problem:
-      "Daya Dimensi Indonesia is an HR consultancy: leadership assessment, talent management and workforce development. Its consultants evaluate thousands of candidates a year, and the firm keeps turning that know-how into software, first as tools for its own consultants, then as products clients run themselves. I built the frontend of that suite for four and a half years as it grew.",
+      "Daya Dimensi Indonesia is an HR consultancy focused on leadership assessment, talent management, and workforce development. As the firm turned its consulting methodology into software—first as tools for its own consultants, then as self-serve client products—I worked on the frontend across that suite as it grew.",
     steps: [
       {
         title: "Assessment: EnGauge",
@@ -140,7 +162,7 @@ flowchart TD
       },
     ],
     learned:
-      "Shipping into a live enterprise suite taught me to design components that survive years of iteration, and that most bugs I fixed were questions nobody had asked during planning. That is what pulled me toward product.",
+      "Shipping into a live enterprise suite taught me to design components that survive ongoing iteration, and that most bugs I fixed were questions nobody had asked during planning. That is what pulled me toward product.",
     shots: [
       shot("/assets/img/projects/engauge/participant-1.webp", "EnGauge test screen"),
       shot("/assets/img/projects/portrAI/home-participant-3.webp", "PortrAI home", 1512, 982),
@@ -157,10 +179,21 @@ flowchart TD
     period: "Nov 2025 – Aug 2026",
     domain: "Confidential",
     summary:
-      "Two hats, one delivery: turned business goals into scope and timeline, then built the assessment engine, auth and PDF reports myself.",
-    metrics: [
-      { value: "2 roles", label: "PM and engineer" },
-      { value: "Released", label: "to production" },
+      "Combined project management and full-stack engineering responsibilities to take an assessment platform from business scope to production.",
+    focus: "Project management & full-stack delivery",
+    highlights: [
+      {
+        label: "Dual ownership",
+        detail: "Balanced product scoping and milestone planning with hands-on full-stack implementation.",
+      },
+      {
+        label: "Core system",
+        detail: "Built the assessment engine, authentication flows, and automated PDF reporting pipeline.",
+      },
+      {
+        label: "Operations",
+        detail: "Owned deployment environments, CI/CD pipelines, and production error logging.",
+      },
     ],
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Gotenberg", "Vercel", "GitHub Projects"],
     problem:
@@ -172,7 +205,7 @@ flowchart TD
       { title: "Ship and run it", body: "Owned CI/CD, environments, deployment and error logging." },
     ],
     learned:
-      "Holding both roles made every trade-off visible: a scope cut I agreed to as PM was a week I got back as the engineer. It is the clearest lesson I have on why specs matter.",
+      "Holding both roles made every trade-off visible: a scope cut I agreed to as PM meant direct time saved in engineering. It is the clearest lesson I have on why specs matter.",
     shots: [],
     note: "The client asked not to be named, so this case study shows no screens and no names.",
   },
@@ -184,11 +217,21 @@ flowchart TD
     role: "Front End Developer → Senior",
     period: "Oct 2021 – Aug 2025",
     domain: "FinTech, Corporate banking",
-    summary: "BI-FAST interbank transfers for Indonesia and eTax payment for Vietnam, plus the everyday retail banking features around them.",
-    metrics: [
-      { value: "20+", label: "banking features" },
-      { value: "2", label: "markets: ID and VN" },
-      { value: "Rehired", label: "at senior level" },
+    summary: "Contributed to core digital banking and cross-border payment experiences, including BI-FAST transfers in Indonesia and eTax payment in Vietnam.",
+    focus: "Regional FinTech frontend",
+    highlights: [
+      {
+        label: "Regional scope",
+        detail: "Built Indonesia BI-FAST interbank transfer flows and Vietnam eTax payment experiences for corporate banking.",
+      },
+      {
+        label: "Stakeholder alignment",
+        detail: "Worked alongside Deloitte consulting teams and bank stakeholders to satisfy local regulatory rules.",
+      },
+      {
+        label: "Quality discipline",
+        detail: "Enforced release standards through Jenkins pipelines, Sonar quality gates, and Jest test coverage.",
+      },
     ],
     stack: ["React", "JavaScript", "Redux", "Material UI", "Jest", "Jenkins", "Sonar"],
     problem:

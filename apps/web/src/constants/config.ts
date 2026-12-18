@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   author: "Shendy Putra Perdana Yohansah",
   role: "Product Analyst & Frontend-Focused Full Stack Engineer",
   description:
-    "Product Analyst with a full stack engineering background and 4+ years shipping HR Tech and FinTech products. I turn fuzzy ideas into specs engineers can ship, and prototype the flows myself.",
+    "Product Analyst with a full stack engineering background building enterprise HR Tech and FinTech products. I turn fuzzy requests into structured specs engineers can ship, and prototype key flows myself.",
   profileImage: "/assets/Shendy.webp",
   url: inferredUrl,
   locale: "en_US",

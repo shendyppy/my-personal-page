@@ -34,8 +34,8 @@ export const About = () => (
 
         <div className="max-w-xl text-lg text-pretty [&>p+p]:mt-4">
           <p>
-            I studied civil engineering, joined a full stack bootcamp in 2021 and spent the next four years shipping
-            frontends for HR Tech and banking products.
+            I studied civil engineering, joined a full stack bootcamp in 2021, and moved into building production
+            frontends for enterprise HR Tech and banking products.
           </p>
           <p>
             Along the way I noticed the expensive bugs were rarely in the code. They were in the questions nobody asked
