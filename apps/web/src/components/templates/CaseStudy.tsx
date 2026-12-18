@@ -10,7 +10,7 @@ type CaseStudyProps = { project: Project; prev: Project; next: Project };
 
 const H2 = "head text-4xl";
 
-/** The three-minute test: problem, the flow in order, numbers, the lesson, then proof. */
+/** The three-minute test: problem, the flow in order, ownership highlights, the lesson, then proof. */
 export const CaseStudy = ({ project, prev, next }: CaseStudyProps) => (
   <article className="container-page pt-10 pb-8">
     <Link href="/#work" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
@@ -64,18 +64,18 @@ export const CaseStudy = ({ project, prev, next }: CaseStudyProps) => (
         </section>
       </div>
 
-      <aside className="space-y-10 lg:sticky lg:top-24 lg:self-start">
-        <dl className="grid grid-cols-2 gap-x-6 lg:grid-cols-1">
-          {project.metrics.map((m) => (
-            <div key={m.label} className="flex flex-col-reverse border-t-[1.5px] border-line py-4">
-              <dt className="text-sm text-muted-foreground">{m.label}</dt>
-              <dd className="head text-5xl">{m.value}</dd>
+      <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
+        <dl className="space-y-0">
+          {project.highlights.map((h) => (
+            <div key={h.label} className="border-t-[1.5px] border-line py-4">
+              <dt className="text-base font-bold text-foreground">{h.label}</dt>
+              <dd className="mt-1.5 text-sm leading-relaxed text-muted-foreground text-pretty">{h.detail}</dd>
             </div>
           ))}
         </dl>
         <div className="border-t-[1.5px] border-line pt-4">
-          <h2 className="text-xl font-bold">Toolkit</h2>
-          <p className="mt-2 text-muted-foreground text-pretty">{project.stack.join(", ")}</p>
+          <h2 className="text-base font-bold text-foreground">Toolkit</h2>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground text-pretty">{project.stack.join(", ")}</p>
         </div>
       </aside>
     </div>

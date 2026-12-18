@@ -52,7 +52,7 @@ export const RIB_GAP = 8;
 /** Pushers behind the belt, one per tray; the paddle sweeps a card across the belt and over the tray. */
 export const PUSH_X = [4, 40, 76];
 export const PADDLE_Y = -5;
-export const PUSH = 33;
+export const PUSH = 32;
 export const CARD = { w: 16, d: 12, h: 1.2 };
 export const CARD_Y = -2;
 

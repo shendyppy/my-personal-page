@@ -4,12 +4,12 @@ import Link from "next/link";
 import { IconLink } from "@/components/atoms/IconLink";
 import { HeroTitle } from "@/components/organisms/HeroTitle";
 import { SpecMachine } from "@/components/organisms/spec-machine/SpecMachine";
-import { CV_PATH, LINKS, STATS } from "@/content/site";
+import { CV_PATH, FOCUS_AREAS, LINKS } from "@/content/site";
 
-const STAT_TINT = ["text-violet", "text-accent", "text-teal"];
+const FOCUS_TINT = ["text-violet", "text-accent", "text-teal"];
 
 /**
- * The five-second test in plain HTML on the left, with the three numbers that sell it; the spec machine, big, on the
+ * The five-second test in plain HTML on the left, with three core capability areas; the spec machine, big, on the
  * right, whose parts tell how I work. On large screens all of it fills the first screen, centred in it.
  */
 export const Hero = () => (
@@ -32,11 +32,11 @@ export const Hero = () => (
             </Link>
             .
           </p>
-          <dl className="mt-5 grid max-w-xl grid-cols-3 gap-4">
-            {STATS.map((s, i) => (
-              <div key={s.label} className="flex flex-col-reverse justify-end gap-1 border-l-2 border-line pl-3">
-                <dt className="text-xs text-muted-foreground text-pretty">{s.label}</dt>
-                <dd className={`head text-3xl ${STAT_TINT[i]}`}>{s.value}</dd>
+          <dl className="mt-6 grid max-w-xl grid-cols-1 gap-4 sm:grid-cols-3">
+            {FOCUS_AREAS.map((area, i) => (
+              <div key={area.title} className="flex flex-col gap-1 border-l-2 border-line pl-3">
+                <dt className={`text-sm font-bold leading-snug ${FOCUS_TINT[i]}`}>{area.title}</dt>
+                <dd className="text-xs leading-relaxed text-muted-foreground text-pretty">{area.detail}</dd>
               </div>
             ))}
           </dl>

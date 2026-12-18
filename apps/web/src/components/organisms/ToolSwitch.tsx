@@ -116,7 +116,7 @@ export const ToolSwitch = ({ groups, head }: { groups: Group[]; head: ReactNode 
                   className={cn("motion-safe:[grid-area:1/1]", i !== active && "motion-safe:invisible")}
                 >
                   <p data-count className="text-sm font-semibold text-muted-foreground tabular-nums">
-                    {String(i + 1).padStart(2, "0")} / {String(groups.length).padStart(2, "0")} · {items.length} {i === groups.length - 1 ? "languages" : "skills"}
+                    {String(i + 1).padStart(2, "0")} / {String(groups.length).padStart(2, "0")}
                   </p>
                   <h3 className="head mt-2 text-4xl leading-[1.2] sm:text-5xl lg:text-6xl">{group}</h3>
                   <ul className="mt-4 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2">

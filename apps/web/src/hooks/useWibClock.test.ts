@@ -12,15 +12,15 @@ describe("useWibClock", () => {
     vi.useRealTimers();
   });
 
-  test("returns a non-empty string ending in WIB immediately after mount", () => {
+  test("returns a non-empty string ending in WIB (UTC+7) immediately after mount", () => {
     const { result } = renderHook(() => useWibClock());
     expect(result.current).not.toBe("");
-    expect(result.current.endsWith(" WIB")).toBe(true);
+    expect(result.current.endsWith(" WIB (UTC+7)")).toBe(true);
   });
 
   test("formats the seeded UTC instant as Asia/Jakarta time", () => {
     const { result } = renderHook(() => useWibClock());
-    expect(result.current).toBe("16:22:56 WIB");
+    expect(result.current).toBe("16:22:56 WIB (UTC+7)");
   });
 
   test("advancing timers by 1000ms updates the clock", () => {
@@ -28,7 +28,7 @@ describe("useWibClock", () => {
     act(() => {
       vi.advanceTimersByTime(1000);
     });
-    expect(result.current).toBe("16:22:57 WIB");
+    expect(result.current).toBe("16:22:57 WIB (UTC+7)");
   });
 
   test("unmounting clears the interval", () => {

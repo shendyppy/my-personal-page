@@ -7,6 +7,7 @@ import "@/lib/iso/iso.css";
 import {
   BASE_ART,
   BELT_ART,
+  BELT_LANE_CLIP,
   BELT_TOP,
   BODY_ART,
   BUTTON_CAP,
@@ -227,6 +228,10 @@ const Trays = () => (
         <g className="mat m-paper" data-live={`stack-${i}`}>
           <Solid paths={t.stack} tone="mid" inner={<Line d={t.stackSeams} tone="faint" className="sm-seams" />} />
         </g>
+        <g className={`mat ${OUTPUTS[i].material}`} data-live={`drop-${i}`} opacity={0}>
+          <Solid paths={CARD_ART} tone="hi" />
+          <Line d={CARD_RULES} tone="hi" free />
+        </g>
         <g className={`mat ${OUTPUTS[i].material}`}>
           {t.front.map((w, k) => (
             <Solid key={k} paths={w} tone="hi" />
@@ -258,12 +263,17 @@ const Movers = () => (
         </g>
       </g>
     ))}
-    {Array.from({ length: CARDS }, (_, k) => (
-      <g key={k} className={`mat ${OUTPUTS[k % 3].material}`} data-live={`card-${k}`} opacity={0}>
-        <Solid paths={CARD_ART} tone="hi" />
-        <Line d={CARD_RULES} tone="hi" free />
-      </g>
-    ))}
+    <clipPath id="sm-belt-lane">
+      <path d={BELT_LANE_CLIP} />
+    </clipPath>
+    <g clipPath="url(#sm-belt-lane)">
+      {Array.from({ length: CARDS }, (_, k) => (
+        <g key={k} className={`mat ${OUTPUTS[k % 3].material}`} data-live={`card-${k}`} opacity={0}>
+          <Solid paths={CARD_ART} tone="hi" />
+          <Line d={CARD_RULES} tone="hi" free />
+        </g>
+      ))}
+    </g>
   </g>
 );
 
@@ -282,14 +292,14 @@ const Monitor = () => (
       <rect className="ui-side" y={4.6} width={10} height={MONITOR_ART.screenH - 4.6} />
       <rect className="ui-ink" x={13} y={7.6} width={18} height={2.2} rx={0.6} />
       {[0, 1, 2].map((i) => (
-        <g key={i}>
+        <g key={i} data-live={`ui-card-${i}`}>
           <rect className="ui-card" x={13 + i * 12} y={12.4} width={10.4} height={8.4} rx={0.8} />
           <rect className={`ui-chip-${i}`} x={14.6 + i * 12} y={14} width={5} height={1.6} rx={0.5} />
         </g>
       ))}
       <rect className="ui-cta" x={13} y={23.6} width={14} height={4.4} rx={1.2} />
       <rect className="ui-track" x={30} y={25} width={17} height={1.6} rx={0.8} />
-      <rect className="ui-fill" x={30} y={25} width={11} height={1.6} rx={0.8} />
+      <rect className="ui-fill" data-live="ui-fill" x={30} y={25} width={11} height={1.6} rx={0.8} />
     </g>
     <Dots points={[MONITOR_ART.power]} size={0.9} tone="hi" />
   </g>

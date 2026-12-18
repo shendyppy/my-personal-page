@@ -209,6 +209,9 @@ export const ROD_CLIP = slabOf(plan(PUSH_X[0] - 2.2, HOUSING_FACE, 4.4, 60, 0), 
 export const CARD_ART = slabOf(plan(PUSH_X[0] - CARD.w / 2, CARD_Y, CARD.w, CARD.d, 0.8), BELT_Z[1], CARD.h, P, 3, 0.3);
 export const CARD_RULES = [0, 1, 2].map((i) => lineOnTop([PUSH_X[0] - 5, CARD_Y + 3 + i * 3], [PUSH_X[0] + (i === 2 ? 0 : 5), CARD_Y + 3 + i * 3], BELT_Z[1] + CARD.h, P)).join("");
 
+/** Clips cards entering from the machine slot so they emerge cleanly from inside the body. */
+export const BELT_LANE_CLIP = slabOf(plan(SIDE + 2, -10, 150, 56, 0), BELT_Z[1] - 2, 16, P, 2).fill;
+
 /* ---------- Trays: a floor and four walls each, the stack in between, true to scale ---------- */
 
 export const STACK_PLAN = (x: number) => plan(x - CARD.w / 2 - 1, TRAY_Y + 7, CARD.w + 2, CARD.d + 2, 0.8);

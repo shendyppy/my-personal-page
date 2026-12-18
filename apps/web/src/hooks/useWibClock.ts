@@ -11,7 +11,7 @@ export function useWibClock() {
           hour: "2-digit",
           minute: "2-digit",
           second: "2-digit",
-        }) + " WIB"
+        }) + " WIB (UTC+7)"
       );
     tick();
     const id = setInterval(tick, 1000);

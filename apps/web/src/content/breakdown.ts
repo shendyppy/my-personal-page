@@ -1,4 +1,4 @@
-/** The EngaugeMetrics breakdown, step by step. Numbers match the CV. */
+/** The EngaugeMetrics breakdown, step by step. Counts drive the relative stack heights on the spec machine. */
 
 export const DOMAINS = [
   "Assessment engine",
@@ -38,6 +38,6 @@ export const STEPS = [
     count: 121,
     unit: "tasks",
     title: "Hand it to engineering",
-    body: "Sprint-ready tasks in about 3 weeks. Then I prototype the risky flows alongside the backend work.",
+    body: "Structured, sprint-ready tasks for engineering handover. Then I prototype the risky flows alongside the backend work.",
   },
 ];
