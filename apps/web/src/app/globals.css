@@ -108,6 +108,25 @@ body {
   place-items: center;
   animation: copy-pop 350ms var(--ease-spring);
 }
+/* The Download CV buttons announce themselves as whole buttons: every few seconds the button lifts a touch
+   and swells, then settles back. The transform lives on the button element (not the face), so hover lift and
+   press sink keep working, and the swell is a few percent inside the layout box either way — no radiating
+   ring past the viewport edge, no overflow-x. The reduced-motion block above stills it. */
+@keyframes cv-attn {
+  0%, 62%, 100% { transform: translateY(0) scale(1); }
+  70% { transform: translateY(-2px) scale(1.08); }
+  78% { transform: translateY(0) scale(1.03); }
+  84% { transform: translateY(0) scale(1); }
+}
+.cv-attn {
+  animation: cv-attn 3.2s var(--ease-out) infinite;
+}
+/* The one press button whose face changes colour (CopyEmail's copied state). */
+.press .press-face {
+  transition:
+    transform 450ms var(--ease-spring),
+    background-color 300ms ease;
+}
 
 /* Headlines: Bricolage Grotesque, heavy and friendly. */
 @utility head {
@@ -371,13 +390,18 @@ html:has(.zoom[open]) {
     transform 450ms var(--ease-spring),
     opacity 250ms var(--ease-out);
 }
-.bgm-btn[aria-pressed="true"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--rose);
-  animation: to-top-pulse 2.2s var(--ease-out) infinite;
+/* Same size and floating depth as back-to-top opposite it (48px, soft shadow under the rim), and its face
+   rides at the same lifted height while playing: the shared `[aria-pressed]` rule would sink it flush with
+   the rim, which reads a few pixels lower than back-to-top beside it. Pressing it still sinks on `:active`. */
+.bgm-btn {
+  display: grid;
+  box-shadow: 0 12px 28px -10px color-mix(in oklab, var(--ink) 55%, transparent);
+}
+.bgm-btn[aria-pressed="true"] .press-face {
+  transform: translateY(-4px);
+}
+.bgm-btn:active .press-face {
+  transform: translateY(0);
 }
 .bgm-eq span {
   transform-origin: bottom;

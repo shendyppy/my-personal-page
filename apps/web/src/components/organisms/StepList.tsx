@@ -25,8 +25,8 @@ export const StepList = ({ steps }: { steps: { title: string; body: string }[] }
             ScrollTrigger.create({
               trigger: li,
               start: "top 75%",
-              once: true,
               onEnter: () => {
+                if (li.dataset.done) return;
                 li.dataset.done = "true";
                 gsap.set(tick, { opacity: 1 });
                 gsap.fromTo(tick, { drawSVG: "0%" }, { drawSVG: "100%", duration: 0.4, delay: 0.25, ease: "power1.out" });
