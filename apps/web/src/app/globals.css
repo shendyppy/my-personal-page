@@ -108,17 +108,18 @@ body {
   place-items: center;
   animation: copy-pop 350ms var(--ease-spring);
 }
-/* The Download CV buttons announce themselves with movement inside the button only: the arrow dips like it is
-   pulling the file down, rests, and repeats. (A radiating ring was tried first, but at the header and hero
-   buttons it expanded past the viewport edge and made the page overflow-x in pulses.) The reduced-motion
-   block above stills it. */
-@keyframes cv-bob {
-  0%, 45%, 100% { transform: translateY(0); }
-  15% { transform: translateY(3px); }
-  30% { transform: translateY(-1px); }
+/* The Download CV buttons announce themselves with movement inside the button only: every few seconds the
+   arrow swells and dips, like it is pulling the file down, then settles. (A radiating ring was tried first,
+   but at the header and hero buttons it expanded past the viewport edge and made the page overflow-x in
+   pulses.) The reduced-motion block above stills it. */
+@keyframes cv-attn {
+  0%, 62%, 100% { transform: translateY(0) scale(1); }
+  70% { transform: translateY(3px) scale(1.22); }
+  78% { transform: translateY(-1px) scale(1.08); }
+  84% { transform: translateY(0) scale(1); }
 }
-.cv-pulse .press-face svg {
-  animation: cv-bob 2s ease-out infinite;
+.cv-attn .press-face svg {
+  animation: cv-attn 3.2s var(--ease-out) infinite;
 }
 /* The one press button whose face changes colour (CopyEmail's copied state). */
 .press .press-face {
@@ -388,14 +389,6 @@ html:has(.zoom[open]) {
   transition:
     transform 450ms var(--ease-spring),
     opacity 250ms var(--ease-out);
-}
-.bgm-btn[aria-pressed="true"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--rose);
-  animation: to-top-pulse 2.2s var(--ease-out) infinite;
 }
 .bgm-eq span {
   transform-origin: bottom;

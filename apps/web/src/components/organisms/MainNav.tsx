@@ -44,7 +44,7 @@ export const MainNav = () => {
       >
         <span className="press-face">{open ? <X aria-hidden /> : <Menu aria-hidden />}</span>
       </button>
-      <IconLink href={CV_PATH} download label="Download CV" icon={<Download aria-hidden />} align="end" className="cv-pulse" />
+      <IconLink href={CV_PATH} download label="Download CV" icon={<Download aria-hidden />} align="end" className="cv-attn" />
       <div
           id="mobile-menu"
           data-open={open}
