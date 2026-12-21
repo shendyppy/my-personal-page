@@ -8,7 +8,7 @@ import { TRACKS, trackDuration, trackStep } from "@/lib/tracks";
 
 /**
  * Background music, on by default: browsers block audible autoplay, so the context starts suspended and the
- * first click, tap, keypress, or scroll resumes it (scheduling only begins once the context is actually running).
+ * first click, tap, or keypress resumes it (scheduling only begins once the context is actually running).
  * Plays a 4-track rotation of original RO-inspired town themes (never looping the same track twice in a row).
  * The card above the button (hover/focus) names the track and says how to stop it. Pauses while the tab is
  * hidden and keeps playing across pages.
@@ -19,6 +19,7 @@ export const MusicToggle = () => {
   const schedTimer = useRef(0);
   const uiTimer = useRef(0);
   const audio = useRef<ReturnType<typeof startAudio>>(null);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     if (!on) return;
@@ -51,16 +52,16 @@ export const MusicToggle = () => {
     // the first interaction anywhere on the page resumes it. `Promise.resolve` guards older Safari,
     // whose `resume()` returns nothing instead of a promise.
     let started = false;
+    // Only these events count as a user activation on mobile (touchstart, pointerdown and wheel do not).
+    const GESTURES = ["pointerup", "touchend", "click", "keydown"] as const;
     const unlisten = () => {
-      window.removeEventListener("pointerdown", tryResume);
-      window.removeEventListener("touchstart", tryResume);
-      window.removeEventListener("keydown", tryResume);
-      window.removeEventListener("wheel", tryResume);
+      for (const e of GESTURES) window.removeEventListener(e, tryResume, true);
       ctx.onstatechange = null;
     };
     const begin = () => {
       if (started || ctx.state !== "running") return;
       started = true;
+      setPlaying(true);
       unlisten();
       nextStart = ctx.currentTime + 0.05;
       scheduleTrack(0, nextStart);
@@ -71,10 +72,7 @@ export const MusicToggle = () => {
         .then(begin)
         .catch(() => begin());
     };
-    window.addEventListener("pointerdown", tryResume);
-    window.addEventListener("touchstart", tryResume, { passive: true });
-    window.addEventListener("keydown", tryResume);
-    window.addEventListener("wheel", tryResume, { passive: true });
+    for (const e of GESTURES) window.addEventListener(e, tryResume, true);
     ctx.onstatechange = () => {
       if (ctx.state === "running") begin();
     };
@@ -100,6 +98,7 @@ export const MusicToggle = () => {
 
     return () => {
       unlisten();
+      setPlaying(false);
       document.removeEventListener("visibilitychange", onVisibility);
       window.clearTimeout(schedTimer.current);
       window.clearTimeout(uiTimer.current);
@@ -107,8 +106,9 @@ export const MusicToggle = () => {
     };
   }, [on]);
 
+  const live = on && playing;
   const current = TRACKS[trackIndex];
-  const label = on
+  const label = live
     ? `Stop ${current.title} (${current.mood})`
     : "Play BGM · 4 RO-style town themes";
 
@@ -120,7 +120,7 @@ export const MusicToggle = () => {
       >
         <span
           aria-hidden="true"
-          className={`bgm-eq inline-flex shrink-0 items-end gap-0.5 ${on ? "text-rose" : "text-muted-foreground"}`}
+          className={`bgm-eq inline-flex shrink-0 items-end gap-0.5 ${live ? "text-rose" : "text-muted-foreground"}`}
         >
           <span className="h-2 w-0.5 rounded-full bg-current" />
           <span className="h-3 w-0.5 rounded-full bg-current" />
@@ -128,16 +128,18 @@ export const MusicToggle = () => {
         </span>
         <span>
           <span className="block font-bold">
-            {on ? `${trackIndex + 1}/${TRACKS.length} · ${current.title}` : "Play BGM"}
+            {live ? `${trackIndex + 1}/${TRACKS.length} · ${current.title}` : "Play BGM"}
           </span>
           <span className="block text-muted-foreground">
-            {on ? `${current.mood} · Click to stop` : "4 RO-style town themes"}
+            {live ? `${current.mood} · Click to stop` : "4 RO-style town themes"}
           </span>
         </span>
       </div>
       <button
         type="button"
         onClick={() => {
+          // The page's first tap also unlocks the audio: if it lands on this button, start, don't stop.
+          if (on && !playing) return;
           if (!on) {
             setTrackIndex(0);
             audio.current = startAudio();
@@ -145,12 +147,12 @@ export const MusicToggle = () => {
           setOn(!on);
         }}
         aria-label={label}
-        aria-pressed={on}
+        aria-pressed={live}
         data-tone="rose"
         className="press bgm-btn size-12 [--icon:1.25rem]"
       >
         <span className="press-face">
-          {on ? (
+          {live ? (
             <>
               <span aria-hidden className="bgm-eq inline-flex h-4 items-end gap-0.5 group-hover:hidden group-has-[:focus-visible]:hidden">
                 <span className="h-3.5 w-1 rounded-full bg-current" />
