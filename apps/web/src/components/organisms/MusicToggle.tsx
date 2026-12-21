@@ -8,7 +8,7 @@ import { TRACKS, trackDuration, trackStep } from "@/lib/tracks";
 
 /**
  * Background music, on by default: browsers block audible autoplay, so the context starts suspended and the
- * first click, tap, or keypress resumes it (scheduling only begins once the context is actually running).
+ * first click, tap, keypress, or scroll resumes it (scheduling only begins once the context is actually running).
  * Plays a 4-track rotation of original RO-inspired town themes (never looping the same track twice in a row).
  * The card above the button (hover/focus) names the track and says how to stop it. Pauses while the tab is
  * hidden and keeps playing across pages.
@@ -22,7 +22,7 @@ export const MusicToggle = () => {
 
   useEffect(() => {
     if (!on) return;
-    audio.current ??= startAudio();
+    if (!audio.current || audio.current.ctx.state === "closed") audio.current = startAudio();
     const { ctx, out } = audio.current!;
     let nextStart = ctx.currentTime + 0.05;
     let nextIdx = 0;
@@ -48,21 +48,36 @@ export const MusicToggle = () => {
     };
 
     // Autoplay rules keep a fresh context suspended until a gesture, so schedule only once it runs;
-    // the first interaction anywhere on the page resumes it.
+    // the first interaction anywhere on the page resumes it. `Promise.resolve` guards older Safari,
+    // whose `resume()` returns nothing instead of a promise.
     let started = false;
+    const unlisten = () => {
+      window.removeEventListener("pointerdown", tryResume);
+      window.removeEventListener("touchstart", tryResume);
+      window.removeEventListener("keydown", tryResume);
+      window.removeEventListener("wheel", tryResume);
+      ctx.onstatechange = null;
+    };
     const begin = () => {
       if (started || ctx.state !== "running") return;
       started = true;
-      window.removeEventListener("pointerdown", tryResume);
-      window.removeEventListener("keydown", tryResume);
+      unlisten();
       nextStart = ctx.currentTime + 0.05;
       scheduleTrack(0, nextStart);
     };
     const tryResume = () => {
-      ctx.resume().then(begin).catch(() => {});
+      if (ctx.state === "closed") return;
+      Promise.resolve(ctx.resume())
+        .then(begin)
+        .catch(() => begin());
     };
     window.addEventListener("pointerdown", tryResume);
+    window.addEventListener("touchstart", tryResume, { passive: true });
     window.addEventListener("keydown", tryResume);
+    window.addEventListener("wheel", tryResume, { passive: true });
+    ctx.onstatechange = () => {
+      if (ctx.state === "running") begin();
+    };
     tryResume();
 
     const onVisibility = () => {
@@ -84,8 +99,7 @@ export const MusicToggle = () => {
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
-      window.removeEventListener("pointerdown", tryResume);
-      window.removeEventListener("keydown", tryResume);
+      unlisten();
       document.removeEventListener("visibilitychange", onVisibility);
       window.clearTimeout(schedTimer.current);
       window.clearTimeout(uiTimer.current);

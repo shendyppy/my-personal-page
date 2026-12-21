@@ -14,7 +14,8 @@ export function startAudio() {
   const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
   if (session) session.type = "playback";
   const ctx = new AudioContext();
-  ctx.resume();
+  // Older Safari returns nothing here; `Promise.resolve` keeps both cases safe.
+  Promise.resolve(ctx.resume()).catch(() => {});
 
   const out = ctx.createGain();
   out.gain.value = 0.14;

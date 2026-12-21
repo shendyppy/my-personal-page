@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
-/** Copies the email address beside the footer's mail link. A `.press` button like every other icon button,
- *  with the shared rising tooltip (`.tip`); the tick pops in on the spring when the copy lands. */
+/** Copies the email address beside the footer's mail link. A labelled pill rather than another icon circle:
+ *  icon plus "Copy", swapping to a popping tick plus "Copied" (and a teal face) once the address lands. */
 export const CopyEmail = ({ email }: { email: string }) => {
   const [copied, setCopied] = useState(false);
   const timer = useRef(0);
@@ -32,16 +32,16 @@ export const CopyEmail = ({ email }: { email: string }) => {
       type="button"
       onClick={copy}
       aria-label={copied ? "Email copied" : "Copy email address"}
-      data-tone="violet"
-      className="press tip-host grid size-10 shrink-0 text-base [--icon:1.05rem]"
+      data-tone={copied ? "teal" : "violet"}
+      className="press grid h-9 min-w-24 shrink-0 px-3 text-sm font-semibold [--icon:1rem]"
     >
       <span className="press-face">
         <span key={copied ? "copied" : "idle"} className={copied ? "copy-pop" : undefined}>
-          {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
+          <span className="flex items-center gap-1.5">
+            {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
+            {copied ? "Copied" : "Copy"}
+          </span>
         </span>
-      </span>
-      <span aria-hidden className="tip" data-align="start">
-        {copied ? "Copied" : "Copy email"}
       </span>
     </button>
   );

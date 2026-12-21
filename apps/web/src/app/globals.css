@@ -108,6 +108,23 @@ body {
   place-items: center;
   animation: copy-pop 350ms var(--ease-spring);
 }
+/* The Download CV buttons carry a soft ring that keeps leaving them (the same pulse as back-to-top), so the
+   main call to action stays noticeable without moving. */
+.cv-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--c);
+  pointer-events: none;
+  animation: to-top-pulse 2.4s var(--ease-out) infinite;
+}
+/* The one press button whose face changes colour (CopyEmail's copied state). */
+.press .press-face {
+  transition:
+    transform 450ms var(--ease-spring),
+    background-color 300ms ease;
+}
 
 /* Headlines: Bricolage Grotesque, heavy and friendly. */
 @utility head {
