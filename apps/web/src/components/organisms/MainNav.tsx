@@ -18,7 +18,8 @@ const NAV: { href: string; label: string; icon: React.ReactNode; tone: Tone; sec
 
 /**
  * Icon buttons with rising tooltips from `sm` up. Below `sm` a touch press navigates before a tooltip
- * can be read, so the links, the CV included, sit in a menu with their names beside their coloured buttons. The page you are on is marked.
+ * can be read, so the links sit in a menu with their names beside their coloured buttons; the CV button
+ * stays visible in the header bar itself, so it is not repeated in the menu. The page you are on is marked.
  */
 export const MainNav = () => {
   const path = usePathname();
@@ -60,16 +61,6 @@ export const MainNav = () => {
                 </Link>
               </li>
             ))}
-            <li>
-              <a href={CV_PATH} download onClick={() => setOpen(false)} className={MENU_ROW}>
-                <span className="press size-10 [--icon:1.125rem]">
-                  <span className="press-face">
-                    <Download aria-hidden />
-                  </span>
-                </span>
-                Download CV
-              </a>
-            </li>
           </ul>
       </div>
     </nav>
