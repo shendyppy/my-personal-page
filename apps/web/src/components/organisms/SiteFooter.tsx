@@ -17,10 +17,14 @@ export const SiteFooter = () => (
         <p className="mt-4 max-w-md text-lg text-muted-foreground text-pretty">
           Open to Product Analyst roles, remote or anywhere. Hybrid product and engineering roles welcome too.
         </p>
-        <p className="mt-6 flex items-center gap-3 text-2xl">
-          <PencilLink href={`mailto:${LINKS.email}`}>{LINKS.email}</PencilLink>
-          <CopyEmail email={LINKS.email} />
-        </p>
+        <div className="mt-6">
+          <p className="text-2xl">
+            <PencilLink href={`mailto:${LINKS.email}`}>{LINKS.email}</PencilLink>
+          </p>
+          <p className="mt-3">
+            <CopyEmail email={LINKS.email} />
+          </p>
+        </div>
       </div>
       <div className="flex flex-col gap-4 text-sm text-muted-foreground md:items-end md:text-right">
         <div className="flex gap-3">
