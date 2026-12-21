@@ -108,8 +108,15 @@ body {
   place-items: center;
   animation: copy-pop 350ms var(--ease-spring);
 }
-/* The Download CV buttons carry a soft ring that keeps leaving them (the same pulse as back-to-top), so the
-   main call to action stays noticeable without moving. */
+/* The Download CV buttons announce themselves: a ring expands out of the button and fades, rests a beat, then
+   repeats, while the download arrow dips in time with it. Deliberately obvious — this is the site's main call
+   to action — and the reduced-motion block above stills both. */
+@keyframes cv-pulse-ring {
+  0% { opacity: 0.8; scale: 1; }
+  45% { opacity: 0.45; scale: 1.9; }
+  70% { opacity: 0; scale: 2.3; }
+  100% { opacity: 0; scale: 2.3; }
+}
 .cv-pulse::before {
   content: "";
   position: absolute;
@@ -117,7 +124,15 @@ body {
   border-radius: inherit;
   background: var(--c);
   pointer-events: none;
-  animation: to-top-pulse 2.4s var(--ease-out) infinite;
+  animation: cv-pulse-ring 2.6s ease-out infinite;
+}
+@keyframes cv-bob {
+  0%, 45%, 100% { transform: translateY(0); }
+  15% { transform: translateY(2.5px); }
+  30% { transform: translateY(-1px); }
+}
+.cv-pulse .press-face svg {
+  animation: cv-bob 2.6s ease-out infinite;
 }
 /* The one press button whose face changes colour (CopyEmail's copied state). */
 .press .press-face {
