@@ -17,12 +17,7 @@ export const Hero = () => (
     <div className="container-page py-8 sm:py-12 lg:py-4">
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
         <div>
-          <p className="kicker hero-in">
-            Hi, I&apos;m Shendy{" "}
-            <span aria-hidden className="hero-wave">
-              👋
-            </span>
-          </p>
+          <p className="kicker hero-in">Hi, I&apos;m Shendy</p>
           <div className="hero-in mt-4 [animation-delay:80ms]">
             <HeroTitle />
           </div>
