@@ -108,31 +108,17 @@ body {
   place-items: center;
   animation: copy-pop 350ms var(--ease-spring);
 }
-/* The Download CV buttons announce themselves: a ring expands out of the button and fades, rests a beat, then
-   repeats, while the download arrow dips in time with it. Deliberately obvious — this is the site's main call
-   to action — and the reduced-motion block above stills both. */
-@keyframes cv-pulse-ring {
-  0% { opacity: 0.8; scale: 1; }
-  45% { opacity: 0.45; scale: 1.9; }
-  70% { opacity: 0; scale: 2.3; }
-  100% { opacity: 0; scale: 2.3; }
-}
-.cv-pulse::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--c);
-  pointer-events: none;
-  animation: cv-pulse-ring 2.6s ease-out infinite;
-}
+/* The Download CV buttons announce themselves with movement inside the button only: the arrow dips like it is
+   pulling the file down, rests, and repeats. (A radiating ring was tried first, but at the header and hero
+   buttons it expanded past the viewport edge and made the page overflow-x in pulses.) The reduced-motion
+   block above stills it. */
 @keyframes cv-bob {
   0%, 45%, 100% { transform: translateY(0); }
-  15% { transform: translateY(2.5px); }
+  15% { transform: translateY(3px); }
   30% { transform: translateY(-1px); }
 }
 .cv-pulse .press-face svg {
-  animation: cv-bob 2.6s ease-out infinite;
+  animation: cv-bob 2s ease-out infinite;
 }
 /* The one press button whose face changes colour (CopyEmail's copied state). */
 .press .press-face {
