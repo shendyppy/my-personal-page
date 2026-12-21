@@ -147,7 +147,7 @@ export const MusicToggle = () => {
         aria-label={label}
         aria-pressed={on}
         data-tone="rose"
-        className="press bgm-btn size-10 [--icon:1.1rem]"
+        className="press bgm-btn size-12 [--icon:1.25rem]"
       >
         <span className="press-face">
           {on ? (

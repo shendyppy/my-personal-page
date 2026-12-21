@@ -29,7 +29,7 @@ export const Timeline = ({ jobs }: { jobs: Job[] }) => {
         gsap.utils.toArray<HTMLElement>("[data-card]", ol).forEach((card) => {
           const fromRight = wide && card.dataset.card === "left";
           gsap
-            .timeline({ scrollTrigger: { trigger: card, start: "top 85%", once: true } })
+            .timeline({ scrollTrigger: { trigger: card, start: "top 85%" } })
             .from(card.parentElement!.querySelector("[data-dot]"), { scale: 0, duration: 0.4, ease: "back.out(3)" })
             .from(
               card,
