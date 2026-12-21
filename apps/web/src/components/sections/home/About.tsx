@@ -61,7 +61,7 @@ export const About = () => (
           <h3 className="text-xl font-bold">Jakarta, UTC+7. Working with teams anywhere.</h3>
           <p className="mt-2 text-muted-foreground text-pretty">
             The lit half of this globe is today&apos;s real daylight, worked out from where the Sun is right now. Drag it
-            around. It is plain three.js and a shader, the same craft behind my earlier 3D site.
+            around. Under the hood it&apos;s three.js and a shader — the same craft behind my earlier 3D site.
           </p>
         </div>
       </div>

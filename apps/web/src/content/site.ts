@@ -45,9 +45,9 @@ export const EXPERIENCE: Job[] = [
     location: "Jakarta, Indonesia",
     period: "Sep 2026 – Present",
     points: [
-      "Own product definition for EngaugeMetrics, a full revamp of the EnGauge assessment platform.",
-      "Translated complex requirements across assessment, reporting, licensing, and access control into structured PRDs, user stories, and engineering-ready tasks.",
-      "Established an AI-assisted, spec-driven workflow and built interactive prototypes for key user flows so engineering could validate scope alongside backend development.",
+      "Own end-to-end product definition for EngaugeMetrics — a full-scale revamp of EnGauge spanning the assessment engine, item bank, test delivery, results reporting, licensing, and access control.",
+      "Shape the scope, roadmap, participant journeys, and delivery order: first decide what carries over, what improves, and what waits, then sequence the pieces so teams can build on each other.",
+      "Prototype the risky flows right in the frontend codebase (Vite, Bun) so scope gets validated before backend work starts, and coordinate sprint planning and testing progress with engineering.",
     ],
   },
   {
@@ -58,31 +58,31 @@ export const EXPERIENCE: Job[] = [
     location: "Jakarta, Indonesia",
     period: "Feb 2022 – Aug 2026",
     points: [
-      "Built and maintained production interfaces across enterprise HR Tech products for assessment, learning, career discovery, talent analytics, and AI: EnGauge, Learning Hub, DASH SaaS, WISH, ACELENTS, and PortrAI.",
-      "Built AI-driven assessment flows, facial recognition features, and real-time communication modules over WebSocket.",
+      "Built and maintained production features across enterprise HR, assessment, and learning platforms — EnGauge, Learning Hub, DASH SaaS, WISH, ACELENTS, and PortrAI among them.",
+      "Built AI-driven assessment experiences and facial recognition, plus real-time communication modules over WebSocket.",
     ],
   },
   {
     role: "Project Manager & Full Stack Engineer",
     org: "Confidential client",
-    type: "Freelance",
+    type: "Freelance, concurrent",
     location: "Remote",
     period: "Nov 2025 – Aug 2026",
     points: [
-      "Combined project management and full-stack engineering responsibilities to deliver an end-to-end assessment platform.",
-      "Built an assessment engine, secure authentication, and automated PDF reports; owned CI/CD.",
+      "Ran delivery end to end as both PM and full-stack engineer — turning business goals into scope, timeline, and a technical plan, with workstreams running in parallel.",
+      "Built the assessment engine, secure auth, and automated PDF report generation; owned CI/CD and deployment.",
     ],
   },
   {
     role: "Senior Front End Developer",
     org: "IDE Asia",
     domain: "FinTech",
-    type: "Contract",
+    type: "Contract, concurrent",
     location: "Jakarta, Indonesia",
     period: "Sep 2024 – Aug 2025",
     points: [
-      "Rehired at senior level; integrated Vietnam eTax Payment under regional financial regulation.",
-      "Worked with Deloitte consulting teams to align the build with business requirements.",
+      "Came back as a Senior Front End Developer to integrate Vietnam eTax Payment, built to regional financial rules and security requirements.",
+      "Worked with consulting and business teams so what we built matched what the business actually asked for.",
     ],
   },
   {
@@ -92,7 +92,7 @@ export const EXPERIENCE: Job[] = [
     type: "Contract",
     location: "Jakarta, Indonesia",
     period: "Oct 2021 – May 2022",
-    points: ["Built core UI for regional digital banking, including BI-FAST interbank transfers and everyday retail banking workflows."],
+    points: ["Built core UI for regional banking systems — BI-FAST interbank transfers and customer-facing retail banking among them."],
   },
 ];
 
@@ -101,7 +101,7 @@ export const TOOLBOX = [
   {
     group: "Product",
     items: [
-      "PRD writing",
+      "Product requirements (PRDs)",
       "User stories",
       "Acceptance criteria",
       "Epic decomposition",
@@ -126,7 +126,7 @@ export const TOOLBOX = [
       "GitHub Copilot",
       "Codex",
       "Antigravity",
-      "AI agent workflows for SDLC",
+      "AI-assisted SDLC workflows",
       "Bun",
       "Docker",
       "GitHub Actions",
@@ -139,7 +139,7 @@ export const TOOLBOX = [
   },
   {
     group: "Languages",
-    items: ["Indonesian (native)", "English (professional working proficiency)"],
+    items: ["Indonesian (Native)", "English (Professional Working Proficiency)"],
   },
 ];
 
