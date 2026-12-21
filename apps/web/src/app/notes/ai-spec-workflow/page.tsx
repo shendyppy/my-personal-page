@@ -70,8 +70,8 @@ export default function AiSpecWorkflow() {
       <header className="mt-8 max-w-4xl">
         <h1 className="head text-5xl sm:text-7xl">The AI-assisted spec workflow</h1>
         <p className="mt-5 max-w-2xl text-xl text-pretty">
-          How a raw request becomes sprint-ready tasks without losing product intent. AI handles the structured drafting;
-          I make the product decisions.
+          How a raw request becomes sprint-ready tasks without losing product intent along the way. AI does the first
+          drafts. I make the calls.
         </p>
       </header>
 
@@ -88,9 +88,9 @@ export default function AiSpecWorkflow() {
         <p className="kicker mb-3">The tooling</p>
         <h2 className="head text-4xl sm:text-5xl">Speq: a docs hub we built for it</h2>
         <p className="mt-5 text-lg text-pretty">
-          The workflow does not live in chat windows. Together with the engineers on the team I built Speq: a home for
-          the specs, a command line to move them, and AI skills that know their format. Engineers pull a task&apos;s
-          context the way they pull code, and a changed rule shows what it breaks before anyone ships against it. This
+          This workflow doesn&apos;t live in chat windows. With the engineering team I built Speq — a home for the
+          specs, a CLI to move them around, and AI skills that know the format. Engineers pull a task&apos;s context
+          the way they pull code, and when a rule changes you can see what it breaks before anything ships. This
           workflow is how we structured and handed off the EngaugeMetrics platform revamp.{" "}
           <Link href="/projects/engaugemetrics" className="font-semibold text-accent underline underline-offset-4">
             Read the case study

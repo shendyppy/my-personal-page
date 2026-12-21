@@ -8,7 +8,7 @@ export type Instrument = "flute" | "bamboo" | "guitar" | "koto" | "celesta" | "p
 
 let live: { ctx: AudioContext; out: GainNode } | null = null;
 
-/** Call inside the click that turns the music on: iOS only lets a context play when it starts in a user gesture. */
+/** Created on mount for the default-on music and inside the click that turns it back on: starts suspended until a gesture lets it run. */
 export function startAudio() {
   // iOS mutes Web Audio under the ringer switch unless the page asks for media playback (Safari 16.4+).
   const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;

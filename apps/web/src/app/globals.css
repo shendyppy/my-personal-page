@@ -89,6 +89,26 @@ body {
   }
 }
 
+/* Hero entrance: the left column rises in with a short stagger (delays are per-element
+   utilities in Hero.tsx). Pure CSS, and the reduced-motion block above stills it. */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-in {
+  animation: hero-rise 650ms var(--ease-out) both;
+}
+@keyframes copy-pop {
+  0% { transform: scale(0.5); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.copy-pop {
+  display: grid;
+  place-items: center;
+  animation: copy-pop 350ms var(--ease-spring);
+}
+
 /* Headlines: Bricolage Grotesque, heavy and friendly. */
 @utility head {
   font-family: var(--font-display);
@@ -302,6 +322,16 @@ body {
 }
 html:has(.zoom[open]) {
   overflow: hidden;
+}
+/* Opening the dialog moves focus to its close button, so the global tomato `:focus-visible`
+   ring (2px + 3px offset) hangs off the dialog's corner like a stray red circle, worst on
+   touch screens. This button's focus cue is the hover lift instead; keyboard users still
+   see the face rise, and there is no ring to clip at the viewport edge. */
+.zoom-close:focus-visible {
+  outline: none;
+}
+.zoom-close:focus-visible:not(:active) .press-face {
+  transform: translateY(-7px);
 }
 
 /* The music button (MusicToggle) waits bottom left, opposite back-to-top, its tooltip rising above it; it stays

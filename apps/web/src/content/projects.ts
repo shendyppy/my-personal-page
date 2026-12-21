@@ -42,12 +42,12 @@ export const PROJECTS: Project[] = [
     period: "Sep 2026 – Present",
     domain: "HR Tech, Assessment",
     summary:
-      "Defined the end-to-end product architecture, access model, and engineering-ready specifications for a full assessment platform revamp.",
+      "Defined the product end to end for a full assessment platform revamp — architecture, access model, and specs engineers could build from day one.",
     focus: "Product definition & prototyping",
     highlights: [
       {
         label: "Ownership",
-        detail: "End-to-end product definition for the revamp, from roadmap framing to engineering handover.",
+        detail: "Owned it end to end, from roadmap framing down to engineering handover.",
       },
       {
         label: "System scope",
@@ -101,7 +101,7 @@ flowchart TD
       `,
     },
     learned:
-      "Moving specification drafting and decomposition into an AI-assisted, spec-driven workflow removed repetitive overhead from documentation. That freed up time for the part AI cannot do: clarifying ambiguous business rules and deciding what the product should not build.",
+      "Drafting and breaking down specs with AI took the repetitive paperwork off my plate. That freed up time for the part AI can't do: untangling ambiguous business rules and deciding what not to build.",
     shots: [
       shot("/assets/img/projects/engaugemetrics/signin-builder.webp", "Form builder for a test component", 1240, 920),
       shot("/assets/img/projects/engaugemetrics/signin-test-design.webp", "A published test design", 1240, 920),
@@ -118,7 +118,7 @@ flowchart TD
     period: "Feb 2022 – Aug 2026",
     domain: "HR Tech: assessment, learning, talent and AI",
     summary:
-      "Frontend architecture and production delivery across enterprise HR Tech products for assessment, learning, career discovery, talent analytics, and AI.",
+      "Built the frontend for an enterprise HR Tech suite — assessment, learning, career discovery, talent analytics, and AI — and shipped it to production.",
     focus: "Frontend architecture & suite delivery",
     highlights: [
       {
@@ -179,7 +179,7 @@ flowchart TD
     period: "Nov 2025 – Aug 2026",
     domain: "Confidential",
     summary:
-      "Combined project management and full-stack engineering responsibilities to take an assessment platform from business scope to production.",
+      "Wore both hats — project manager and full-stack engineer — to take an assessment platform from business scope to production.",
     focus: "Project management & full-stack delivery",
     highlights: [
       {
@@ -226,7 +226,7 @@ flowchart TD
       },
       {
         label: "Stakeholder alignment",
-        detail: "Worked alongside Deloitte consulting teams and bank stakeholders to satisfy local regulatory rules.",
+        detail: "Worked with consulting teams and bank stakeholders so every flow satisfied the local regulatory rules.",
       },
       {
         label: "Quality discipline",
@@ -238,7 +238,7 @@ flowchart TD
       "Cross-border banking features had to meet strict quality, security and regulatory bars in each market, with consulting teams and the bank aligning requirements.",
     steps: [
       { title: "BI-FAST (Indonesia)", body: "Core UI for interbank transfers, single and bulk." },
-      { title: "eTax (Vietnam)", body: "Tax payment flows built to regional financial regulation, with Deloitte consulting teams." },
+      { title: "eTax (Vietnam)", body: "Tax payment flows built to regional financial regulation, with consulting and business teams." },
       { title: "Quality gates", body: "Every change through Jenkins pipelines, Sonar gates and Jest coverage." },
     ],
     learned:
