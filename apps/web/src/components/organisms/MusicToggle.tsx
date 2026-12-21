@@ -7,13 +7,14 @@ import { playNotes, startAudio, stopAudio } from "@/lib/sound";
 import { TRACKS, trackDuration, trackStep } from "@/lib/tracks";
 
 /**
- * Background music, off until pressed. Plays a 4-track rotation of original RO-inspired town themes
- * (never looping the same track twice in a row). Hidden while idle or playing until hovered/focused,
- * when a soft white card above the button shows the track reference. Pauses while the tab is hidden
- * and keeps playing across pages.
+ * Background music, on by default: browsers block audible autoplay, so the context starts suspended and the
+ * first click, tap, or keypress resumes it (scheduling only begins once the context is actually running).
+ * Plays a 4-track rotation of original RO-inspired town themes (never looping the same track twice in a row).
+ * The card above the button (hover/focus) names the track and says how to stop it. Pauses while the tab is
+ * hidden and keeps playing across pages.
  */
 export const MusicToggle = () => {
-  const [on, setOn] = useState(false);
+  const [on, setOn] = useState(true);
   const [trackIndex, setTrackIndex] = useState(0);
   const schedTimer = useRef(0);
   const uiTimer = useRef(0);
@@ -21,6 +22,7 @@ export const MusicToggle = () => {
 
   useEffect(() => {
     if (!on) return;
+    audio.current ??= startAudio();
     const { ctx, out } = audio.current!;
     let nextStart = ctx.currentTime + 0.05;
     let nextIdx = 0;
@@ -45,13 +47,31 @@ export const MusicToggle = () => {
       );
     };
 
-    scheduleTrack(0, nextStart);
+    // Autoplay rules keep a fresh context suspended until a gesture, so schedule only once it runs;
+    // the first interaction anywhere on the page resumes it.
+    let started = false;
+    const begin = () => {
+      if (started || ctx.state !== "running") return;
+      started = true;
+      window.removeEventListener("pointerdown", tryResume);
+      window.removeEventListener("keydown", tryResume);
+      nextStart = ctx.currentTime + 0.05;
+      scheduleTrack(0, nextStart);
+    };
+    const tryResume = () => {
+      ctx.resume().then(begin).catch(() => {});
+    };
+    window.addEventListener("pointerdown", tryResume);
+    window.addEventListener("keydown", tryResume);
+    tryResume();
 
     const onVisibility = () => {
       if (document.hidden) {
         window.clearTimeout(schedTimer.current);
         window.clearTimeout(uiTimer.current);
         ctx.suspend();
+      } else if (!started) {
+        tryResume();
       } else {
         ctx.resume();
         const leadMs = Math.max(50, (nextStart - ctx.currentTime - 0.6) * 1000);
@@ -64,6 +84,8 @@ export const MusicToggle = () => {
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
+      window.removeEventListener("pointerdown", tryResume);
+      window.removeEventListener("keydown", tryResume);
       document.removeEventListener("visibilitychange", onVisibility);
       window.clearTimeout(schedTimer.current);
       window.clearTimeout(uiTimer.current);

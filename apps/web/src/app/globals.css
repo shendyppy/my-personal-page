@@ -89,6 +89,30 @@ body {
   }
 }
 
+/* Hero entrance: the left column rises in with a short stagger (delays are per-element
+   utilities in Hero.tsx); the greeting's hand waves twice, then settles. Both are pure
+   CSS and the reduced-motion block above stills them. */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-in {
+  animation: hero-rise 650ms var(--ease-out) both;
+}
+@keyframes hero-wave {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(16deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(16deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+.hero-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: hero-wave 2.2s var(--ease-out) 0.9s 2;
+}
+
 /* Headlines: Bricolage Grotesque, heavy and friendly. */
 @utility head {
   font-family: var(--font-display);

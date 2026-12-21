@@ -45,9 +45,9 @@ export const EXPERIENCE: Job[] = [
     location: "Jakarta, Indonesia",
     period: "Sep 2026 – Present",
     points: [
-      "Own end-to-end product definition for EngaugeMetrics, a full-scale revamp of the EnGauge assessment platform spanning assessment engine, item bank, test delivery, results reporting, licensing, and access control.",
-      "Shape product scope, roadmap, participant journeys, and delivery priorities by evaluating what to retain, improve, or defer, and sequencing implementation across interconnected product areas.",
-      "Validate scope upfront with interactive prototypes built directly in the frontend codebase (Vite, Bun) and an AI-assisted, spec-driven workflow with engineering; coordinate sprint planning and track implementation and testing progress.",
+      "Own end-to-end product definition for EngaugeMetrics — a full-scale revamp of EnGauge spanning the assessment engine, item bank, test delivery, results reporting, licensing, and access control.",
+      "Shape the scope, roadmap, participant journeys, and delivery order: first decide what carries over, what improves, and what waits, then sequence the pieces so teams can build on each other.",
+      "Prototype the risky flows right in the frontend codebase (Vite, Bun) so scope gets validated before backend work starts, and coordinate sprint planning and testing progress with engineering.",
     ],
   },
   {
@@ -58,8 +58,8 @@ export const EXPERIENCE: Job[] = [
     location: "Jakarta, Indonesia",
     period: "Feb 2022 – Aug 2026",
     points: [
-      "Developed and maintained production features across enterprise HR, assessment, and learning platforms, including EnGauge, Learning Hub, DASH SaaS, WISH, ACELENTS, and PortrAI.",
-      "Built AI-driven assessment experiences, facial recognition capabilities, and real-time communication modules using WebSocket technologies.",
+      "Built and maintained production features across enterprise HR, assessment, and learning platforms — EnGauge, Learning Hub, DASH SaaS, WISH, ACELENTS, and PortrAI among them.",
+      "Built AI-driven assessment experiences and facial recognition, plus real-time communication modules over WebSocket.",
     ],
   },
   {
@@ -69,8 +69,8 @@ export const EXPERIENCE: Job[] = [
     location: "Remote",
     period: "Nov 2025 – Aug 2026",
     points: [
-      "Led end-to-end delivery as both Project Manager and Full Stack Engineer, turning business goals into scope, timeline, and technical plan across parallel workstreams.",
-      "Built an assessment engine, secure authentication, and automated PDF report generation; owned CI/CD and deployment.",
+      "Ran delivery end to end as both PM and full-stack engineer — turning business goals into scope, timeline, and a technical plan, with workstreams running in parallel.",
+      "Built the assessment engine, secure auth, and automated PDF report generation; owned CI/CD and deployment.",
     ],
   },
   {
@@ -81,8 +81,8 @@ export const EXPERIENCE: Job[] = [
     location: "Jakarta, Indonesia",
     period: "Sep 2024 – Aug 2025",
     points: [
-      "Re-engaged as a Senior Front End Developer to integrate Vietnam eTax Payment in alignment with regional financial regulations and security requirements.",
-      "Collaborated with consulting and business teams to ensure implementation aligned with business requirements.",
+      "Came back as a Senior Front End Developer to integrate Vietnam eTax Payment, built to regional financial rules and security requirements.",
+      "Worked with consulting and business teams so what we built matched what the business actually asked for.",
     ],
   },
   {
@@ -92,7 +92,7 @@ export const EXPERIENCE: Job[] = [
     type: "Contract",
     location: "Jakarta, Indonesia",
     period: "Oct 2021 – May 2022",
-    points: ["Developed core user interfaces for regional banking systems, including BI-FAST interbank transfer flows and customer-facing retail banking experiences."],
+    points: ["Built core UI for regional banking systems — BI-FAST interbank transfers and customer-facing retail banking among them."],
   },
 ];
 

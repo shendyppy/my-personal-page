@@ -42,12 +42,12 @@ export const PROJECTS: Project[] = [
     period: "Sep 2026 – Present",
     domain: "HR Tech, Assessment",
     summary:
-      "Defined the end-to-end product architecture, access model, and engineering-ready specifications for a full assessment platform revamp.",
+      "Defined the product end to end for a full assessment platform revamp — architecture, access model, and specs engineers could build from day one.",
     focus: "Product definition & prototyping",
     highlights: [
       {
         label: "Ownership",
-        detail: "End-to-end product definition for the revamp, from roadmap framing to engineering handover.",
+        detail: "Owned it end to end, from roadmap framing down to engineering handover.",
       },
       {
         label: "System scope",
@@ -118,7 +118,7 @@ flowchart TD
     period: "Feb 2022 – Aug 2026",
     domain: "HR Tech: assessment, learning, talent and AI",
     summary:
-      "Frontend architecture and production delivery across enterprise HR Tech products for assessment, learning, career discovery, talent analytics, and AI.",
+      "Built the frontend for an enterprise HR Tech suite — assessment, learning, career discovery, talent analytics, and AI — and shipped it to production.",
     focus: "Frontend architecture & suite delivery",
     highlights: [
       {
@@ -179,7 +179,7 @@ flowchart TD
     period: "Nov 2025 – Aug 2026",
     domain: "Confidential",
     summary:
-      "Combined project management and full-stack engineering responsibilities to take an assessment platform from business scope to production.",
+      "Wore both hats — project manager and full-stack engineer — to take an assessment platform from business scope to production.",
     focus: "Project management & full-stack delivery",
     highlights: [
       {
@@ -226,7 +226,7 @@ flowchart TD
       },
       {
         label: "Stakeholder alignment",
-        detail: "Worked alongside consulting teams and bank stakeholders to satisfy local regulatory rules.",
+        detail: "Worked with consulting teams and bank stakeholders so every flow satisfied the local regulatory rules.",
       },
       {
         label: "Quality discipline",
