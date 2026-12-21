@@ -28,7 +28,7 @@ export const SiteFooter = () => (
       </div>
       <div className="flex flex-col gap-4 text-sm text-muted-foreground md:items-end md:text-right">
         <div className="flex gap-3">
-          <IconLink href={CV_PATH} download label="Download CV" icon={<Download aria-hidden />} align="start" className="cv-pulse size-14 [--icon:1.5rem]" />
+          <IconLink href={CV_PATH} download label="Download CV" icon={<Download aria-hidden />} align="start" className="cv-attn size-14 [--icon:1.5rem]" />
           <IconLink href={LINKS.linkedin} target="_blank" rel="noreferrer" label="LinkedIn" icon={<Linkedin aria-hidden />} tone="linkedin" className="size-14 [--icon:1.5rem]" />
           <IconLink href={LINKS.github} target="_blank" rel="noreferrer" label="GitHub" icon={<Github aria-hidden />} align="end" tone="github" className="size-14 [--icon:1.5rem]" />
         </div>

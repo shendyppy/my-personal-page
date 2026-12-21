@@ -44,7 +44,7 @@ export const Hero = () => (
             ))}
           </dl>
           <div className="hero-in mt-6 flex items-center gap-2.5 [animation-delay:400ms]">
-            <IconLink href={CV_PATH} download label="Download CV" icon={<Download aria-hidden />} align="start" className="cv-pulse" />
+            <IconLink href={CV_PATH} download label="Download CV" icon={<Download aria-hidden />} align="start" className="cv-attn" />
             <IconLink href={`mailto:${LINKS.email}`} label="Email me" icon={<Mail aria-hidden />} tone="white" />
             <IconLink href={LINKS.linkedin} target="_blank" rel="noreferrer" label="LinkedIn" icon={<Linkedin aria-hidden />} tone="linkedin" />
             <p className="ml-3 text-sm text-muted-foreground text-pretty">Open to Product Analyst roles, remote or anywhere.</p>
