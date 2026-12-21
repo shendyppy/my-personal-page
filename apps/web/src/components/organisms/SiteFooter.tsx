@@ -1,7 +1,8 @@
 import { Download, Github, Linkedin } from "lucide-react";
 
+import { CopyEmail } from "@/components/atoms/CopyEmail";
 import { IconLink } from "@/components/atoms/IconLink";
-import { LocalTime } from "@/components/atoms/LocalTime";
+import { LocalTime, TimeGap } from "@/components/atoms/LocalTime";
 import { LogoMark } from "@/components/atoms/LogoMark";
 import { PencilLink } from "@/components/atoms/PencilLink";
 import { CV_PATH, LINKS } from "@/content/site";
@@ -16,8 +17,9 @@ export const SiteFooter = () => (
         <p className="mt-4 max-w-md text-lg text-muted-foreground text-pretty">
           Open to Product Analyst roles, remote or anywhere. Hybrid product and engineering roles welcome too.
         </p>
-        <p className="mt-6 text-2xl">
+        <p className="mt-6 flex items-center gap-3 text-2xl">
           <PencilLink href={`mailto:${LINKS.email}`}>{LINKS.email}</PencilLink>
+          <CopyEmail email={LINKS.email} />
         </p>
       </div>
       <div className="flex flex-col gap-4 text-sm text-muted-foreground md:items-end md:text-right">
@@ -27,7 +29,7 @@ export const SiteFooter = () => (
           <IconLink href={LINKS.github} target="_blank" rel="noreferrer" label="GitHub" icon={<Github aria-hidden />} align="end" tone="github" className="size-14 [--icon:1.5rem]" />
         </div>
         <p>
-          Jakarta, <LocalTime />
+          Jakarta, <LocalTime /> — <TimeGap />
         </p>
         <p className="flex items-center gap-2 md:justify-end">
           {/* The vector mark: npm run icons reads it from here. */}
