@@ -40,7 +40,7 @@ export const ShotZoom = ({ shot, children, className }: { shot: Shot; children?:
       >
         {/* Positioned by its wrapper: the unlayered `.press` sets its own position. */}
         <span className="absolute -top-3 -right-2 z-10 sm:-top-4 sm:-right-4">
-          <button type="button" onClick={() => dialog.current?.close()} aria-label="Close" data-tone="sun" className="press grid size-11">
+          <button type="button" onClick={() => dialog.current?.close()} aria-label="Close" data-tone="sun" className="press zoom-close grid size-11">
             <span className="press-face">
               <X aria-hidden />
             </span>

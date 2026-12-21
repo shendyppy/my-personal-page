@@ -70,8 +70,8 @@ export default function AiSpecWorkflow() {
       <header className="mt-8 max-w-4xl">
         <h1 className="head text-5xl sm:text-7xl">The AI-assisted spec workflow</h1>
         <p className="mt-5 max-w-2xl text-xl text-pretty">
-          How a raw request becomes sprint-ready tasks without losing product intent. AI handles the structured drafting;
-          I make the product decisions.
+          How a raw request becomes sprint-ready tasks without losing product intent along the way. AI does the first
+          drafts. I make the calls.
         </p>
       </header>
 

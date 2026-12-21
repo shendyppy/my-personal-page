@@ -303,6 +303,16 @@ body {
 html:has(.zoom[open]) {
   overflow: hidden;
 }
+/* Opening the dialog moves focus to its close button, so the global tomato `:focus-visible`
+   ring (2px + 3px offset) hangs off the dialog's corner like a stray red circle, worst on
+   touch screens. This button's focus cue is the hover lift instead; keyboard users still
+   see the face rise, and there is no ring to clip at the viewport edge. */
+.zoom-close:focus-visible {
+  outline: none;
+}
+.zoom-close:focus-visible:not(:active) .press-face {
+  transform: translateY(-7px);
+}
 
 /* The music button (MusicToggle) waits bottom left, opposite back-to-top, its tooltip rising above it; it stays
    pressed while the music plays. */
